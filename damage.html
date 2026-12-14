@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楓之谷傷害字型圖鑑</title>
+<style>
+:root { --bg:#f4f2f8; --card:#fff; --ink:#2b2833; --muted:#7a7486; --line:#e2dcea; --accent:#8a6fd1; --soft:#f1edf9; }
+:root.dark { --bg:#17151c; --card:#221f29; --ink:#ece8f3; --muted:#9c95a8; --line:#353041; --soft:#2a2633; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); }
+header { position:sticky; top:0; z-index:2; background:color-mix(in srgb,var(--bg) 90%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:12px 24px; }
+.top { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; }
+nav { display:flex; gap:4px; flex-wrap:wrap; }
+nav a { padding:3px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:14px; }
+nav a[aria-current] { background:var(--accent); color:#fff; }
+.badge { font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.meta { color:var(--muted); font-size:13px; }
+.tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+input, button { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+button { cursor:pointer; }
+button[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+button:disabled { opacity:.4; cursor:default; }
+.seg { display:inline-flex; }
+.seg button { border-radius:0; margin-left:-1px; }
+.seg button:first-child { border-radius:8px 0 0 8px; margin-left:0; }
+.seg button:last-child { border-radius:0 8px 8px 0; }
+main { padding:16px 24px 24px; max-width:1600px; margin:0 auto; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr)); gap:14px; }
+
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; cursor:zoom-in; }
+.card:hover { border-color:var(--accent); }
+/* a little field at night, so glowing digits read as in game */
+.field { position:relative; height:240px; background:linear-gradient(#2a3557, #3e4f7a 70%, #5d7a4e 70%, #4b6a3c); overflow:hidden; }
+.field canvas { position:absolute; left:50%; transform:translateX(-50%); }
+.field .hit { animation:rise 2.4s ease-out infinite; opacity:0; }
+.field .hit:nth-child(2) { animation-delay:.8s; }
+.field .hit:nth-child(3) { animation-delay:1.6s; }
+.paused .field .hit { animation:none; opacity:1; }
+@keyframes rise { 0% { opacity:0; translate:0 18px; } 10% { opacity:1; translate:0 0; } 70% { opacity:1; translate:0 -26px; } 100% { opacity:0; translate:0 -40px; } }
+.sample { background:#1e2336; display:flex; justify-content:center; padding:8px; border-top:1px solid #0004; }
+.sample img { max-width:100%; }
+.info { padding:10px 14px 12px; }
+.info b { font-size:15px; }
+.ids { font-family:Consolas,monospace; font-size:12px; color:var(--accent); }
+.ids span { color:var(--muted); }
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+.chip { font-size:11px; padding:0 8px; border-radius:999px; background:color-mix(in srgb,var(--accent) 15%,transparent); color:var(--accent); }
+.pager { display:flex; gap:6px; justify-content:center; align-items:center; margin:18px 0 0; flex-wrap:wrap; }
+
+dialog { border:none; border-radius:16px; padding:0; width:min(900px,95vw); background:var(--card); color:var(--ink); }
+dialog::backdrop { background:rgba(0,0,0,.6); }
+dialog .field { height:300px; }
+dialog .body { padding:14px 18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+dialog .body input[type=text] { width:200px; max-width:100%; }
+@media (max-width:520px) { .field { height:200px; } dialog .field { height:220px; } }
+dialog .sample { padding:12px; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12px; text-align:center; padding:16px 24px 28px; }
+footer p { margin:4px 0; }
+
+@media (max-width:760px) {
+  header { position:static; padding:10px 12px; }
+  .top { gap:6px 10px; }
+  h1 { font-size:16px; }
+  nav { order:3; width:100%; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; padding-bottom:2px; }
+  nav::-webkit-scrollbar { display:none; }
+  nav a { flex:none; }
+  .meta { font-size:12px; }
+  .tools { gap:6px; }
+  .tools input[type=search] { flex:1 1 100%; width:auto; min-width:0; }
+  .tools select { flex:1 1 40%; min-width:0; }
+  main { padding:8px 10px 40px; }
+  footer { padding:14px 12px 24px; }
+  .stage img, .version img, .hero .pic img, .piece.chair img { max-width:100%; height:auto !important; }
+  dialog { max-width:100vw; max-height:92vh; }
+  dialog img { max-width:100%; height:auto !important; }
+}
+@media (max-width:420px) {
+  input, select, button { font-size:13px; padding:5px 8px; }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>楓之谷圖鑑</h1>
+    <nav><a href="index.html">椅子</a><a href="titles.html">稱號</a><a href="cash.html">點裝</a><a href="beauty.html">髮型臉型</a><a aria-current="page">傷害字型</a></nav>
+    <span class="badge">非官方粉絲作品</span>
+    <span class="meta" id="meta"></span>
+  </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="搜尋名稱或編號">
+    <span class="seg" id="variant"><button data-v="" aria-pressed="true">全部</button><button data-v="單元">單元</button><button data-v="符號">符號</button><button data-v="other">一般</button></span>
+    <button id="play" aria-pressed="true">試打動畫</button>
+    <button id="theme" aria-pressed="false">深色背景</button>
+  </div>
+</header>
+<main><div class="grid" id="grid"></div><div class="pager" id="pager"></div></main>
+<footer>
+  <p>本站為玩家自製的非官方粉絲作品，與 NEXON 及遊戲橘子（Gamania）無任何關聯，亦未獲其授權或背書。</p>
+  <p>MapleStory（楓之谷）及頁面中所有遊戲圖像、名稱等素材之著作權與商標權，均屬 NEXON Korea Corporation 及其授權方所有。本站僅供玩家交流與欣賞，不作任何商業用途。</p>
+  <p>試打的數字由遊戲的數字圖組合而成，間距與遊戲內可能有數像素差異；有動畫的數字只顯示第一格。</p>
+  <p>如權利人認為內容有所不妥，請透過 GitHub 儲存庫聯繫，將立即移除。</p>
+</footer>
+<dialog id="dlg">
+  <div class="field" id="dlgField"></div>
+  <div class="body"><b id="dlgName"></b><span class="ids" id="dlgIds"></span>
+    <label>試打數字 <input type="text" id="dlgNum" inputmode="numeric" value="123456789"></label>
+    <label><input type="checkbox" id="dlgCri" checked> 爆擊</label>
+    <button id="dlgClose">關閉</button></div>
+  <div class="sample" id="dlgSample"></div>
+</dialog>
+<script src="damage-data.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const PER_PAGE = 48;
+const DATA = window.GALLERY || { meta: {}, entries: [] };
+const SKINS = DATA.entries.filter((s) => s.sets);
+const state = { q: '', variant: '', page: 0 };
+$('meta').textContent = SKINS.length + ' 款傷害字型' + (DATA.meta.total > SKINS.length ? '（共 ' + DATA.meta.total + ' 款，其餘尚未產生）' : '') + ' · 產生於 ' + (DATA.meta.generated || '');
+
+const dir = (s) => 'damage-glyphs/' + s.id + '/';
+const baseName = (name) => name.replace(/\s*[（(]\s*(單元|符號|Unit|Symbol)\s*[)）]/i, '').trim();
+
+const images = new Map();
+function load(src) {
+  if (!images.has(src)) images.set(src, new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }));
+  return images.get(src);
+}
+
+/** the solid part of a glyph (ignoring its soft glow), so digits sit side by side like in game */
+const cores = new Map();
+function core(img) {
+  if (cores.has(img)) return cores.get(img);
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  let l = c.width, r = -1;
+  try {
+    const px = ctx.getImageData(0, 0, c.width, c.height).data;
+    for (let x = 0; x < c.width; x++) for (let y = 0; y < c.height; y++) if (px[(y * c.width + x) * 4 + 3] > 200) { l = Math.min(l, x); r = Math.max(r, x); break; }
+  } catch (e) { /* pages opened from disk cannot read pixels */ }
+  const box = r < 0 ? { l: Math.round(c.width * 0.12), r: Math.round(c.width * 0.88) } : { l, r };
+  cores.set(img, box);
+  return box;
+}
+
+/** 123456789 -> [1,'4',2,3,4,5,'3',6,7,8,9]: digits with 億 / 萬 between the groups of four */
+function withUnits(value) {
+  const s = String(value);
+  const out = [];
+  for (let i = 0; i < s.length; i++) {
+    out.push(Number(s[i]));
+    const left = s.length - 1 - i;
+    if (left && left % 4 === 0 && left <= 12) out.push(String(2 + left / 4));
+  }
+  return out;
+}
+
+/**
+ * A hit the way the game draws it: the first digit from the larger set, the rest from the smaller
+ * one, placed by their origins; a critical hit has the mark above its first digit.
+ */
+async function drawHit(skin, value, crit) {
+  const kind = crit ? 'cri' : 'red';
+  const tokens = skin.units ? withUnits(value) : String(value).split('').map(Number);
+  const parts = [];
+  let pen = 0, digitIndex = 0;
+  for (const t of tokens) {
+    const isUnit = typeof t === 'string';
+    let o, file, space;
+    if (isUnit) {
+      o = skin.units[kind][t]; file = kind + '-u' + t; space = skin.units.space;
+    } else {
+      const key = kind + (digitIndex === 0 ? '0' : '1');
+      o = skin.sets[key].g[t]; file = key + '-' + t; space = skin.sets[key].space;
+      digitIndex++;
+    }
+    if (!o) continue;
+    const img = await load(dir(skin) + file + '.webp');
+    if (!img) continue;
+    const box = core(img);
+    parts.push({ img, x: pen - box.l, y: -o[1] });
+    pen += box.r - box.l + 1 + space;
+  }
+  if (crit && skin.mark && parts.length) {
+    const img = await load(dir(skin) + 'mark.webp');
+    if (img) parts.push({ img, x: parts[0].x + parts[0].img.naturalWidth / 2 - skin.mark[0], y: parts[0].y - skin.mark[1] + 10 });
+  }
+  return toCanvas(parts);
+}
+async function drawMiss(skin) {
+  if (!skin.miss) return null;
+  const img = await load(dir(skin) + 'miss.webp');
+  return img ? toCanvas([{ img, x: -skin.miss[0], y: -skin.miss[1] }]) : null;
+}
+function toCanvas(parts) {
+  if (!parts.length) return null;
+  const minX = Math.min(...parts.map((p) => p.x)), minY = Math.min(...parts.map((p) => p.y));
+  const maxX = Math.max(...parts.map((p) => p.x + p.img.naturalWidth)), maxY = Math.max(...parts.map((p) => p.y + p.img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = maxX - minX; c.height = maxY - minY;
+  const ctx = c.getContext('2d');
+  for (const p of parts) ctx.drawImage(p.img, p.x - minX, p.y - minY);
+  return c;
+}
+function fit(c, w, h, most) {
+  const k = Math.min(most, w / c.width, h / c.height);
+  c.style.width = c.width * k + 'px';
+  c.style.height = c.height * k + 'px';
+  return c.height * k;
+}
+
+/** three hits in their own rows: normal, critical, and Miss */
+async function fillField(field, skin) {
+  const hits = [await drawHit(skin, 1234567, false), await drawHit(skin, 98765432, true), (await drawMiss(skin)) || await drawHit(skin, 24680, false)];
+  field.innerHTML = '';
+  const W = field.clientWidth, rowH = field.clientHeight / 3;
+  hits.forEach((c, i) => {
+    if (!c) return;
+    const h = fit(c, W * 0.94, rowH * 1.25, 1);
+    c.className = 'hit';
+    c.style.top = rowH * i + rowH / 2 - h / 2 + 'px';
+    field.appendChild(c);
+  });
+}
+
+function matches(s) {
+  const q = state.q.toLowerCase();
+  if (q && !s.name.toLowerCase().includes(q) && !String(s.id).includes(q) && !String(s.item || '').includes(q)) return false;
+  if (state.variant === 'other') return !s.variant;
+  return !state.variant || s.variant === state.variant;
+}
+
+let io;
+function render() {
+  const list = SKINS.filter(matches);
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  state.page = Math.min(state.page, pages - 1);
+  const shown = list.slice(state.page * PER_PAGE, (state.page + 1) * PER_PAGE);
+  $('grid').innerHTML = shown.map((s) => '<article class="card" data-id="' + s.id + '"><div class="field"></div>' +
+    (s.sample ? '<div class="sample"><img src="damage/' + s.id + '.webp" alt="" loading="lazy"></div>' : '') +
+    '<div class="info"><b>' + esc(baseName(s.name)) + '</b><div class="ids">字型 ' + s.id + (s.item ? ' <span>·</span> 道具 ' + s.item : '') + '</div>' +
+    '<div class="chips">' + (s.variant ? '<span class="chip">' + s.variant + '</span>' : '') + (s.animated ? '<span class="chip">動態數字</span>' : '') + '</div></div></article>').join('') ||
+    '<p class="meta">沒有符合的傷害字型</p>';
+  $('pager').innerHTML = pages > 1
+    ? '<button data-p="' + (state.page - 1) + '"' + (state.page ? '' : ' disabled') + '>上一頁</button><span class="meta">第 ' + (state.page + 1) + ' / ' + pages + ' 頁（' + list.length + ' 款）</span>' +
+      '<button data-p="' + (state.page + 1) + '"' + (state.page < pages - 1 ? '' : ' disabled') + '>下一頁</button>'
+    : '';
+  if (io) io.disconnect();
+  io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      fillField(e.target.querySelector('.field'), SKINS.find((s) => String(s.id) === e.target.dataset.id));
+    }
+  }, { rootMargin: '200px' });
+  document.querySelectorAll('.card').forEach((c) => io.observe(c));
+}
+
+let current = null;
+async function showDialog(skin) {
+  current = skin;
+  $('dlgName').textContent = skin.name;
+  $('dlgIds').textContent = '字型 ' + skin.id + (skin.item ? ' · 道具 ' + skin.item : '');
+  $('dlgSample').innerHTML = skin.sample ? '<img src="damage/' + skin.id + '.webp" alt="">' : '';
+  $('dlg').showModal();
+  await redrawDialog();
+}
+async function redrawDialog() {
+  const n = ($('dlgNum').value.replace(/\D/g, '') || '0').slice(0, 16);
+  const c = await drawHit(current, n, $('dlgCri').checked);
+  const field = $('dlgField');
+  field.innerHTML = '';
+  if (!c) return;
+  const h = fit(c, field.clientWidth * 0.94, field.clientHeight * 0.9, 2);
+  c.style.top = (field.clientHeight - h) / 2 + 'px';
+  field.appendChild(c);
+}
+
+$('grid').addEventListener('click', (e) => {
+  const card = e.target.closest('.card');
+  if (card) showDialog(SKINS.find((s) => String(s.id) === card.dataset.id));
+});
+$('pager').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-p]');
+  if (!b) return;
+  state.page = Number(b.dataset.p);
+  render();
+  scrollTo({ top: 0 });
+});
+$('variant').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  for (const x of $('variant').children) x.setAttribute('aria-pressed', String(x === b));
+  state.variant = b.dataset.v; state.page = 0; render();
+});
+$('dlgNum').oninput = redrawDialog;
+$('dlgCri').onchange = redrawDialog;
+$('dlgClose').onclick = () => $('dlg').close();
+$('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) $('dlg').close(); });
+$('q').oninput = () => { state.q = $('q').value.trim(); state.page = 0; render(); };
+$('play').onclick = (e) => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', String(on)); document.body.classList.toggle('paused', !on); };
+$('theme').onclick = (e) => e.target.setAttribute('aria-pressed', String(document.documentElement.classList.toggle('dark')));
+render();
+</script>
+</body>
+</html>

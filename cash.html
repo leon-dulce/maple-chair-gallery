@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楓之谷點裝圖鑑</title>
+<style>
+:root { --bg:#f4f2f8; --card:#fff; --ink:#2b2833; --muted:#7a7486; --line:#e2dcea; --stage:#dcd6e6; --accent:#8a6fd1; --soft:#f1edf9; }
+:root.dark { --bg:#17151c; --card:#221f29; --ink:#ece8f3; --muted:#9c95a8; --line:#353041; --stage:#2c2836; --soft:#2a2633; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); }
+header { position:sticky; top:0; z-index:2; background:color-mix(in srgb,var(--bg) 90%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:12px 24px; }
+.top { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; }
+nav { display:flex; gap:4px; }
+nav a { padding:3px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:14px; }
+nav a[href]:hover { background:color-mix(in srgb,var(--accent) 12%,transparent); }
+nav a[aria-current] { background:var(--accent); color:#fff; }
+.badge { font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.meta { color:var(--muted); font-size:13px; }
+.tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+input, select, button { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+input[type=search] { width:240px; max-width:100%; }
+button { cursor:pointer; }
+button:hover, select:hover { border-color:var(--accent); }
+button[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+main { padding:8px 24px 48px; max-width:1600px; margin:0 auto; }
+.count { color:var(--muted); margin:12px 0 0; font-size:13px; }
+
+.period { margin-top:22px; }
+.period h2 { display:flex; align-items:baseline; gap:10px; font-size:17px; margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+.period h2 small { color:var(--muted); font-size:13px; font-weight:400; }
+/* a wall of cards across periods, laid into columns shortest-first so nothing leaves holes */
+.wall { display:flex; gap:14px; align-items:flex-start; margin-top:14px; }
+.wall .col { flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:14px; }
+
+.set { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.setbody { padding:2px 0 6px; }
+.chip.period { background:var(--accent); color:#fff; }
+.sethead { padding:10px 14px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.sethead b { font-size:16px; }
+.sethead .ids { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.chip { font-size:11px; padding:0 7px; border-radius:999px; background:color-mix(in srgb,var(--accent) 15%,transparent); color:var(--accent); }
+.chip.on { background:#e6f6e6; color:#2f7d0e; }
+.versions { display:flex; flex-wrap:wrap; gap:2px; background:var(--line); }
+.version { flex:1; min-width:0; background:var(--stage); display:flex; flex-direction:column; align-items:safe center; justify-content:flex-end; padding:12px 6px 6px; min-height:200px; cursor:zoom-in; overflow:auto; }
+.version img { image-rendering:pixelated; flex:none; }
+.version span { margin-top:6px; font-size:12px; color:var(--muted); }
+.version .fail { color:var(--muted); font-size:13px; margin:auto; text-align:center; }
+
+.group { padding:8px 12px 4px; }
+.group h3 { margin:0 0 6px; font-size:12px; color:var(--muted); font-weight:600; letter-spacing:.5px; }
+.pieces { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:6px; }
+.pieces.wide { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+.piece { text-align:center; font-size:12px; line-height:1.3; border-radius:10px; padding:2px; word-break:break-word; }
+.piece .ic { width:56px; height:56px; margin:0 auto 4px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:var(--soft); border:1px solid var(--line); overflow:hidden; }
+.piece .ic img { image-rendering:pixelated; }
+.piece .no { display:block; font-family:Consolas,monospace; font-size:11px; color:var(--accent); }
+.piece small { display:block; color:var(--muted); font-size:11px; }
+.piece.only { outline:2px dashed color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:1px; }
+.piece.chair .ic { width:auto; height:auto; min-height:56px; padding:4px; overflow:auto; }
+.note { padding:4px 14px 12px; color:var(--muted); font-size:12px; }
+.pager { display:flex; gap:6px; justify-content:center; align-items:center; margin:28px 0 0; flex-wrap:wrap; }
+
+dialog { border:none; border-radius:14px; padding:0; background:var(--stage); max-width:95vw; max-height:95vh; overflow:auto; }
+dialog::backdrop { background:rgba(0,0,0,.6); }
+dialog img { display:block; image-rendering:pixelated; margin:12px auto; }
+dialog p { margin:0; padding:10px 14px; background:var(--card); color:var(--ink); }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12px; text-align:center; padding:16px 24px 28px; }
+footer p { margin:4px 0; }
+
+@media (max-width:760px) {
+  header { position:static; padding:10px 12px; }
+  .top { gap:6px 10px; }
+  h1 { font-size:16px; }
+  nav { order:3; width:100%; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; padding-bottom:2px; }
+  nav::-webkit-scrollbar { display:none; }
+  nav a { flex:none; }
+  .meta { font-size:12px; }
+  .tools { gap:6px; }
+  .tools input[type=search] { flex:1 1 100%; width:auto; min-width:0; }
+  .tools select { flex:1 1 40%; min-width:0; }
+  main { padding:8px 10px 40px; }
+  footer { padding:14px 12px 24px; }
+  .stage img, .version img, .hero .pic img, .piece.chair img { max-width:100%; height:auto !important; }
+  dialog { max-width:100vw; max-height:92vh; }
+  dialog img { max-width:100%; height:auto !important; }
+}
+@media (max-width:420px) {
+  input, select, button { font-size:13px; padding:5px 8px; }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>楓之谷圖鑑</h1>
+    <nav><a href="index.html">椅子</a><a href="titles.html">稱號</a><a aria-current="page">點裝</a><a href="beauty.html">髮型臉型</a><a href="damage.html">傷害字型</a></nav>
+    <span class="badge">非官方粉絲作品</span>
+    <span class="meta" id="meta"></span>
+  </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="搜尋套裝、物品名稱或編號">
+    <select id="kind">
+      <option value="">全部內容</option>
+      <option value="effect">有特效／特效戒指</option>
+      <option value="nameTag">有名牌</option>
+      <option value="chatBalloon">有聊天框</option>
+      <option value="chair">有椅子</option>
+    </select>
+    <button id="zoom" aria-pressed="false">再放大</button>
+    <button id="theme" aria-pressed="false">深色背景</button>
+  </div>
+</header>
+<main>
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+  <div class="pager" id="pager"></div>
+</main>
+<footer>
+  <p>本站為玩家自製的非官方粉絲作品，與 NEXON 及遊戲橘子（Gamania）無任何關聯，亦未獲其授權或背書。</p>
+  <p>MapleStory（楓之谷）及頁面中所有遊戲圖像、名稱等素材之著作權與商標權，均屬 NEXON Korea Corporation 及其授權方所有。本站僅供玩家交流與欣賞，不作任何商業用途。</p>
+  <p>如權利人認為內容有所不妥，請透過 GitHub 儲存庫聯繫，將立即移除。</p>
+</footer>
+<dialog id="dlg"><img id="dlgImg" alt=""><p id="dlgCap"></p></dialog>
+<script src="cash-data.js"></script>
+<!-- only the published site has it: which other site serves each image folder's files -->
+<script src="shards.js"></script>
+<script>
+const SETS_PER_PAGE = 30;
+/** narrowest card before the wall drops a column */
+const CARD_MIN = 360;
+const { meta, entries } = window.GALLERY;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function imageUrl(id, file) {
+  const dir = file.slice(0, file.indexOf('/'));
+  const shard = (window.SHARDS || []).find((s) => s.dir === dir && id <= s.maxId);
+  return shard ? shard.base + file : file;
+}
+const SLOT = { Cap: '帽子', Overall: '套服', Coat: '上衣', Pants: '褲裙', Shoes: '鞋子', Glove: '手套', Cape: '披風', CashWeapon: '武器', Weapon: '武器',
+  Shield: '盾牌', 'Face Accessory': '臉飾', 'Eye Decoration': '眼飾', Earrings: '耳環', Ring: '戒指', Effect: '特效', RingEffect: '特效戒指',
+  NecklaceEffect: '項鍊特效', BeltEffect: '腰帶特效', nameTag: '名牌戒指', chatBalloon: '聊天戒指', pet: '寵物', petEquip: '寵物裝備' };
+const GROUPS = [['clothes', '服裝'], ['effect', '特效・特效戒指'], ['nameTag', '名牌'], ['chatBalloon', '聊天框'], ['chair', '椅子'], ['other', '其他（髮型券、寵物、道具等）']];
+const LETTER = 'ABCDEFGH';
+const state = { q: '', kind: '', zoom: false, page: 0 };
+
+/** one card per set: neighbouring packages of a 期 that share an item or a name are its versions */
+function groupSets(list) {
+  const groups = [];
+  for (const s of [...list].sort((a, b) => b.id - a.id)) {
+    const ids = new Set(s.items.filter((x) => x.group === 'clothes').map((x) => x.id));
+    const g = groups.find((g) => g.period === s.period && g.versions.some((v) =>
+      Math.abs(v.id - s.id) <= 2 && (v.items.some((x) => ids.has(x.id)) || v.name.includes(s.name) || s.name.includes(v.name))));
+    if (g) g.versions.push(s);
+    else groups.push({ period: s.period, versions: [s] });
+  }
+  for (const g of groups) {
+    g.versions.sort((a, b) => a.id - b.id);
+    g.name = g.versions.map((v) => v.name).sort((a, b) => b.length - a.length)[0];
+    g.count = new Map();
+    for (const v of g.versions) for (const x of v.items) g.count.set(x.id, (g.count.get(x.id) || 0) + 1);
+    const seen = new Set();
+    g.items = g.versions.flatMap((v, i) => v.items.map((x) => ({ ...x, v: i }))).filter((x) => !seen.has(x.id) && seen.add(x.id));
+    g.text = (g.name + ' ' + g.versions.map((v) => v.id).join(' ') + ' ' + g.items.map((x) => x.name + ' ' + x.id).join(' ')).toLowerCase();
+  }
+  return groups;
+}
+const groups = groupSets(entries);
+const periodCount = new Set(entries.map((e) => e.period)).size;
+$('meta').textContent = groups.length + ' 套（' + entries.length + ' 個商城套組，' + periodCount + ' 期）· 角色：' + meta.outfit + ' · 產生於 ' + meta.generated +
+  ' · 「期」依套組編號推算，套裝名稱由物品名稱推測';
+
+/** every preview at the same scale, so the character is the same size in every set; fitVersion shrinks only what is too wide */
+function zoomOf() {
+  const dpr = devicePixelRatio || 1;
+  return Math.max(1, Math.round((state.zoom ? 4 : 2) * dpr)) / dpr;
+}
+/** a preview wider than its frame: the largest whole number of screen pixels per game pixel that fits */
+function fitVersion(img) {
+  const frame = img.parentElement;
+  const cs = getComputedStyle(frame);
+  const room = frame.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const w = img.naturalWidth;
+  if (!w || w * zoomOf() <= room) return;
+  const dpr = devicePixelRatio || 1;
+  const k = Math.floor((room / w) * dpr);
+  const z = k >= 1 ? k / dpr : room / w;
+  img.style.width = w * z + 'px';
+  img.style.height = img.naturalHeight * z + 'px';
+}
+
+function itemHtml(g, x) {
+  const only = g.versions.length > 1 && g.count.get(x.id) < g.versions.length;
+  const pic = x.image ? imageUrl(x.id, x.image) : x.icon;
+  const z = x.image ? 1 : 1.5;
+  const label = SLOT[x.slot] || '';
+  return '<div class="piece' + (only ? ' only' : '') + (x.group === 'chair' ? ' chair' : '') + '" title="' + esc(x.name) + '">' +
+    '<div class="ic">' + (pic ? '<img src="' + pic + '" alt="" loading="lazy" onload="this.style.width=this.naturalWidth*' + z + '+\'px\'">' : '') + '</div>' +
+    esc(x.name) + '<span class="no">' + x.id + '</span><small>' + esc(label) + (only ? (label ? ' · ' : '') + '版本 ' + LETTER[x.v] : '') + '</small></div>';
+}
+
+function setHtml(g) {
+  const many = g.versions.length > 1;
+  const versions = g.versions.map((v, i) => {
+    const label = many ? '<span>版本 ' + LETTER[i] + ' · 套組 ' + v.id + '</span>' : '';
+    if (!v.file) return '<div class="version"><div class="fail">' + (v.error ? '無法渲染<br><small>' + esc(v.error) + '</small>' : '尚未產生') + '</div>' + label + '</div>';
+    const z = zoomOf();
+    // each version asks for the width of its preview, so wide ones (wings, big weapons) wrap to their own row instead of shrinking
+    return '<div class="version" data-id="' + v.id + '" style="flex:1 1 ' + Math.ceil(v.width * z + 12) + 'px"><img src="' + v.file + '" loading="lazy" onload="fitVersion(this)" style="width:' + v.width * z + 'px;height:' + v.height * z + 'px;max-width:none" alt="">' + label + '</div>';
+  }).join('');
+  const sections = GROUPS.map(([key, label]) => {
+    const xs = g.items.filter((x) => x.group === key);
+    return xs.length ? '<div class="group"><h3>' + label + '（' + xs.length + '）</h3><div class="pieces' + (key === 'chair' ? ' wide' : '') + '">' +
+      xs.map((x) => itemHtml(g, x)).join('') + '</div></div>' : '';
+  }).join('');
+  const has = (k) => g.items.some((x) => x.group === k);
+  const shown = [has('effect') && '特效', has('nameTag') && '名牌', has('chatBalloon') && '聊天框'].filter(Boolean);
+  const crowded = g.versions.some((v) => {
+    const c = v.items.filter((x) => x.group === 'clothes');
+    return new Set(c.map((x) => x.slot)).size < c.length;
+  });
+  return '<article class="set"><div class="sethead"><span class="chip period">第 ' + g.period + ' 期' + (g.period === 1 ? '・最新' : '') + '</span><b>' + esc(g.name) + '</b><span class="ids">套組 ' + g.versions.map((v) => v.id).join(' / ') + '</span>' +
+    '<span class="chip">' + g.items.length + ' 個物品</span>' + (many ? '<span class="chip">' + g.versions.length + ' 個版本</span>' : '') +
+    (shown.length ? '<span class="chip on">預覽含' + shown.join('、') + '</span>' : '') + '</div>' +
+    '<div class="versions">' + versions + '</div><div class="setbody">' + sections +
+    (crowded ? '<div class="note">這個套組同一部位有好幾件，預覽每個部位只能穿一件，其餘請看清單。</div>' : '') +
+    (has('other') ? '<div class="note">「其他」裡的物品不會出現在角色身上，所以預覽中沒有套用。</div>' : '') + '</div></article>';
+}
+
+function render() {
+  const q = state.q.toLowerCase();
+  const shown = groups.filter((g) => (!q || g.text.includes(q)) && (!state.kind || g.items.some((x) => x.group === state.kind)));
+  shown.sort((a, b) => a.period - b.period);
+  const periods = new Set(shown.map((g) => g.period)).size;
+  const pages = Math.max(1, Math.ceil(shown.length / SETS_PER_PAGE));
+  state.page = Math.min(state.page, pages - 1);
+  const slice = shown.slice(state.page * SETS_PER_PAGE, (state.page + 1) * SETS_PER_PAGE);
+  $('count').textContent = '符合 ' + shown.length + ' 套，' + periods + ' 期' + (pages > 1 ? '，第 ' + (state.page + 1) + ' / ' + pages + ' 頁' : '') + ' · 由新到舊';
+  const list = $('list');
+  if (!slice.length) { list.innerHTML = '<p class="meta">沒有符合的套裝</p>'; return pagerHtml(pages); }
+  // columns by width; each card goes to the shortest column, so order still reads left to right, top to bottom
+  const cols = Math.max(1, Math.floor((list.clientWidth + 14) / (CARD_MIN + 14)));
+  list.innerHTML = '<div class="wall">' + '<div class="col"></div>'.repeat(cols) + '</div>';
+  const colEls = [...list.querySelectorAll('.col')];
+  const tmp = document.createElement('div');
+  for (const g of slice) {
+    tmp.innerHTML = setHtml(g);
+    const card = tmp.firstElementChild;
+    const target = colEls.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a));
+    target.appendChild(card);
+  }
+  pagerHtml(pages);
+}
+
+function pagerHtml(pages) {
+  const pager = $('pager');
+  pager.innerHTML = '';
+  if (pages > 1) {
+    const add = (label, page, disabled) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.disabled = disabled;
+      b.setAttribute('aria-pressed', String(page === state.page && label === String(page + 1)));
+      b.onclick = () => { state.page = page; render(); scrollTo({ top: 0 }); };
+      pager.appendChild(b);
+    };
+    add('上一頁', state.page - 1, state.page === 0);
+    for (let i = 0; i < pages; i++) {
+      if (i === 0 || i === pages - 1 || Math.abs(i - state.page) <= 2) add(String(i + 1), i, false);
+      else if (Math.abs(i - state.page) === 3) pager.appendChild(Object.assign(document.createElement('span'), { textContent: '…' }));
+    }
+    add('下一頁', state.page + 1, state.page === pages - 1);
+  }
+}
+
+$('q').addEventListener('input', (e) => { state.q = e.target.value.trim(); state.page = 0; render(); });
+$('kind').onchange = (e) => { state.kind = e.target.value; state.page = 0; render(); };
+$('zoom').onclick = (e) => { state.zoom = !state.zoom; e.target.setAttribute('aria-pressed', String(state.zoom)); render(); };
+$('theme').onclick = (e) => e.target.setAttribute('aria-pressed', String(document.documentElement.classList.toggle('dark')));
+let resizeTimer;
+addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
+$('list').addEventListener('click', (ev) => {
+  const v = ev.target.closest('.version[data-id]');
+  if (!v) return;
+  const img = v.querySelector('img');
+  const s = Math.max(1, Math.min(4, Math.floor(Math.min(innerWidth * 0.9 / img.naturalWidth, innerHeight * 0.8 / img.naturalHeight))));
+  const px = Math.max(1, Math.round(s * devicePixelRatio)) / devicePixelRatio;
+  $('dlgImg').src = img.src;
+  $('dlgImg').style.width = img.naturalWidth * px + 'px';
+  $('dlgImg').style.height = img.naturalHeight * px + 'px';
+  const e = entries.find((x) => String(x.id) === v.dataset.id);
+  $('dlgCap').textContent = e.name + '（套組 ' + e.id + '）· ' + e.items.map((x) => x.name + ' ' + x.id).join('、');
+  $('dlg').showModal();
+});
+$('dlg').addEventListener('click', () => $('dlg').close());
+render();
+</script>
+</body>
+</html>
