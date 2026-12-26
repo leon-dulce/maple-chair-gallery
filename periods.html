@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楓之谷歷代點裝套組（時尚隨機箱・閃亮彗星）</title>
+<style>
+:root { --bg:#f4f2f8; --card:#fff; --ink:#2b2833; --muted:#7a7486; --line:#e2dcea; --accent:#8a6fd1; --soft:#f1edf9; --gold:#e0a325; }
+:root.dark { --bg:#17151c; --card:#221f29; --ink:#ece8f3; --muted:#9c95a8; --line:#353041; --soft:#2a2633; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); }
+button { font:inherit; color:inherit; cursor:pointer; }
+header { position:sticky; top:0; z-index:5; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:10px 24px; }
+.top { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; }
+nav { display:flex; gap:4px; }
+nav a { padding:3px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:14px; white-space:nowrap; }
+nav a[href]:hover { background:color-mix(in srgb,var(--accent) 12%,transparent); }
+nav a[aria-current] { background:var(--accent); color:#fff; }
+.badge { font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.tools { display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap; }
+.search { flex:1 1 260px; min-width:0; }
+.search input { width:100%; font:inherit; font-size:15px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); }
+.search input:focus { outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent); border-color:var(--accent); }
+.btn { font:inherit; font-size:14px; padding:7px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); }
+.btn:hover { border-color:var(--accent); }
+.btn[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+.chips { display:flex; gap:6px; margin-top:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+.chips::-webkit-scrollbar { display:none; }
+.chips .sep { flex:none; width:1px; background:var(--line); margin:2px 4px; }
+.chip-btn { flex:none; font-size:13px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); white-space:nowrap; }
+.chip-btn:hover { border-color:var(--accent); }
+.chip-btn[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
+.chip-btn .n { opacity:.65; margin-left:4px; font-size:12px; }
+main { padding:6px 24px 48px; max-width:1600px; margin:0 auto; }
+.intro { color:var(--muted); font-size:13px; margin:12px 0 0; line-height:1.7; }
+.intro b { color:var(--ink); }
+.count { color:var(--muted); margin:10px 0 0; font-size:13px; }
+.count b { color:var(--ink); }
+h2.year { font-size:20px; margin:26px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); display:flex; align-items:baseline; gap:10px; }
+h2.year small { font-size:13px; color:var(--muted); font-weight:400; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform .12s, box-shadow .12s; }
+.card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(60,40,110,.13); }
+.open { all:unset; cursor:zoom-in; display:flex; flex-direction:column; flex:1; }
+.open:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; border-radius:16px; }
+.pic { background:var(--soft); aspect-ratio:1/1.1; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.pic img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+.pic.none { padding:14px; align-items:flex-start; justify-content:flex-start; overflow:hidden; color:var(--muted); font-size:12px; line-height:1.6; position:relative; }
+.pic.none::after { content:""; position:absolute; left:0; right:0; bottom:0; height:40px; background:linear-gradient(transparent,var(--soft)); }
+.info { padding:10px 12px 8px; display:flex; flex-direction:column; gap:4px; flex:1; }
+.meta { display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.tag { font-size:11px; padding:0 7px; border-radius:999px; background:color-mix(in srgb,var(--accent) 14%,transparent); color:var(--accent); }
+.tag.old { background:color-mix(in srgb,var(--gold) 20%,transparent); color:#9a6a00; }
+:root.dark .tag.old { color:#f2c46b; }
+.name { font-size:15px; font-weight:700; line-height:1.35; }
+.links { display:flex; gap:12px; padding:0 12px 10px; font-size:12px; }
+.links a { color:var(--accent); text-decoration:none; }
+.links a:hover { text-decoration:underline; }
+.empty { text-align:center; color:var(--muted); padding:60px 0; }
+dialog { border:none; border-radius:16px; padding:0; max-width:min(96vw,760px); max-height:96vh; background:var(--card); color:var(--ink); overflow:auto; }
+dialog::backdrop { background:rgba(20,15,35,.6); }
+dialog img { display:block; width:100%; height:auto; }
+.d-bar { display:flex; gap:8px; align-items:center; padding:10px 14px; position:sticky; top:0; background:var(--card); border-bottom:1px solid var(--line); }
+.d-bar b { flex:1; min-width:0; }
+.d-body { padding:12px 16px 16px; font-size:13px; }
+.d-body p { margin:6px 0; }
+.d-body .items { color:var(--ink); line-height:1.9; }
+.d-body .items span { display:inline-block; margin:0 6px 0 0; padding:0 8px; border-radius:8px; background:var(--soft); }
+
+.pw { position:relative; }
+.pw .mk { position:absolute; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%; background:var(--accent); color:#fff; border:2px solid #fff; font-size:12px; font-weight:700; text-align:center; line-height:20px; box-shadow:0 1px 4px rgba(0,0,0,.5); cursor:pointer; transition:transform .15s; }
+.pw .mk.lo { background:#8a8a8a; }
+.pw .mk.on { transform:scale(1.5); z-index:2; outline:3px solid #ffd400; }
+.pw.hide .mk { display:none; }
+.recog { margin-top:8px; }
+.recog h3 { margin:0 0 4px; font-size:15px; }
+.recog .note { color:var(--muted); font-size:12px; margin:0 0 6px; }
+.rl { list-style:none; margin:0; padding:0; }
+.rl li { display:flex; gap:8px; align-items:baseline; padding:4px 6px; border-radius:8px; line-height:1.5; }
+.rl li:hover,.rl li.on { background:var(--soft); }
+.rl .no { flex:none; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12px; font-weight:700; text-align:center; line-height:22px; }
+.rl .lo .no { background:#8a8a8a; }
+.rl .nm { flex:1; min-width:0; }
+.rl .cid { font-family:ui-monospace,Consolas,monospace; background:var(--soft); border-radius:6px; padding:0 6px; cursor:pointer; font-size:12px; }
+.rl .cf { font-size:11px; color:var(--muted); }
+.rl .alt { display:block; font-size:12px; color:var(--muted); }
+.tag.rc { background:color-mix(in srgb,#2b9a4a 16%,transparent); color:#2b7a3a; }
+.tgl { font-size:12px; color:var(--muted); display:flex; gap:6px; align-items:center; margin:6px 0; }
+
+.sets { display:flex; flex-wrap:wrap; gap:12px; margin:8px 0 4px; }
+.set { flex:1 1 200px; border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.set h4 { margin:0; padding:6px 10px; font-size:14px; background:var(--soft); }
+.stage { height:270px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:12px; background:linear-gradient(#cfe8ff,#eef7ff 72%,#b9dc8c 72%,#a4cc73); }
+.stage img { width:auto !important; max-width:none; image-rendering:pixelated; }
+.set ul { list-style:none; margin:0; padding:6px 10px 8px; font-size:12px; line-height:1.9; }
+.set ul li { display:flex; justify-content:space-between; gap:6px; }
+.set ul small { color:var(--muted); }
+details.orig { margin-top:10px; }
+details.orig summary { cursor:pointer; font-weight:700; padding:6px 0; }
+.pic.sets-pic { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:4px; padding:8px; background:#fff; }
+.pic.sets-pic img { width:100% !important; height:100% !important; min-height:0; padding:6px; box-sizing:border-box; object-fit:contain !important; object-position:bottom !important; image-rendering:pixelated; filter:drop-shadow(0 0 3px rgba(255,255,255,.55)); }
+
+.grp { margin:0 0 18px; }
+.grp h3 { margin:0 0 6px; font-size:17px; border-left:5px solid var(--accent); padding-left:8px; }
+.stage.duo { height:auto; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; justify-items:center; border-radius:12px; padding:16px 8px 6px; background:linear-gradient(#cfe8ff,#eef7ff 70%,#b9dc8c 70%,#a4cc73); }
+.stage.duo figure { margin:0; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; }
+.stage.duo img { width:auto !important; max-width:100%; image-rendering:pixelated; }
+.stage.duo figcaption { font-size:13px; font-weight:700; color:#2f4a1c; margin-top:4px; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+.cols ul { list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; align-self:start; }
+.cols li { display:flex; gap:8px; align-items:center; padding:5px 10px; border-top:1px solid var(--line); font-size:13px; }
+.cols li.hd { background:var(--soft); font-weight:700; border-top:0; }
+.cols li small { color:var(--muted); width:2.6em; flex:none; }
+.cols li span:nth-of-type(1) { flex:1; min-width:0; }
+@media (max-width:620px) { .cols { grid-template-columns:1fr; } }
+
+.cols li.rnd { background:color-mix(in srgb,var(--gold) 10%,transparent); }
+.cols li em { font-style:normal; font-size:11px; margin-left:6px; padding:0 6px; border-radius:999px; background:color-mix(in srgb,var(--gold) 25%,transparent); }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12px; text-align:center; padding:16px 24px 28px; }
+footer p { margin:4px 0; }
+@media (max-width:760px) {
+  header { padding:8px 12px; }
+  h1 { font-size:16px; }
+  nav { order:3; width:100%; overflow-x:auto; scrollbar-width:none; }
+  nav::-webkit-scrollbar { display:none; }
+  .search { flex:1 1 100%; }
+  main { padding:4px 10px 40px; }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .name { font-size:14px; }
+}
+
+/* themed dialog: the look of that period's official banner (colours of 2026-12-02) */
+dialog.themed { --card:#2a0d35; --ink:#fff2f8; --muted:#e2b9d4; --line:rgba(255,120,170,.45); --soft:rgba(255,120,170,.16); --accent:#ff6ea8; --gold:#ffd27a;
+  max-width:min(96vw,820px); border:2px solid #ff8fc0; box-shadow:0 0 24px rgba(255,90,160,.55); background:#2a0d35 var(--bg) center/cover; color:var(--ink); }
+.themed .d-bar { background:linear-gradient(90deg,rgba(70,8,38,.95),rgba(140,20,70,.95),rgba(70,8,38,.95)); border-bottom:2px solid #ff8fc0; text-align:center; }
+.themed .d-bar b { font-size:19px; letter-spacing:.12em; text-shadow:0 0 8px #ff4f98,0 1px 2px #000; }
+.themed .btn { background:rgba(40,6,30,.8); color:#fff2f8; border:1px solid #ff8fc0; border-radius:999px; box-shadow:0 0 8px rgba(255,90,160,.5); }
+.themed a { color:#ffb3d4; }
+.themed .grp { margin-bottom:22px; }
+.themed .grp h3 { position:relative; width:max-content; min-width:240px; margin:4px auto -12px; z-index:1; border:2px solid #ff8fc0; border-radius:4px; padding:3px 28px; text-align:center; font-size:19px; letter-spacing:.2em;
+  background:linear-gradient(#8c1a4a,#4c0a2e); box-shadow:0 0 12px rgba(255,90,160,.7); text-shadow:0 0 8px #ff4f98; }
+.themed .grp h3::before,.themed .grp h3::after { content:"✦"; position:absolute; top:50%; transform:translateY(-50%); color:#fff; text-shadow:0 0 8px #ff4f98; font-size:18px; }
+.themed .grp h3::before { left:-11px; } .themed .grp h3::after { right:-11px; }
+.themed .stage.duo { border:2px solid rgba(255,143,192,.8); background:linear-gradient(rgba(120,20,75,.55),rgba(48,8,52,.72)); box-shadow:inset 0 0 36px rgba(255,80,150,.35),0 0 10px rgba(255,90,160,.35); padding-top:24px; }
+.themed .stage.duo img { filter:drop-shadow(0 0 3px rgba(255,255,255,.4)); }
+.themed .stage.duo figcaption { color:#fff; text-shadow:0 0 6px #ff4f98; letter-spacing:.3em; border-top:1px solid rgba(255,143,192,.6); padding:2px 18px 0; }
+.themed .cols ul { background:rgba(34,6,40,.82); border:1px solid rgba(255,143,192,.75); box-shadow:0 0 8px rgba(255,90,160,.3); }
+.themed .cols li.hd { background:linear-gradient(90deg,#4c0a2e,#8c1a4a,#4c0a2e); justify-content:center; letter-spacing:.3em; }
+.themed .cols li.rnd { background:rgba(255,210,122,.1); }
+.themed .cols li em { background:rgba(255,210,122,.22); color:#ffd27a; }
+.themed .cid { background:rgba(255,120,170,.18); border:1px solid rgba(255,143,192,.45); color:#fff; border-radius:999px; padding:0 8px; font-family:ui-monospace,Consolas,monospace; cursor:pointer; }
+.themed .d-body .note, .themed details.orig, .themed .d-body:last-child { background:rgba(34,6,40,.78); border:1px solid rgba(255,143,192,.45); border-radius:10px; }
+.themed .d-body .note { padding:8px 12px; }
+.themed details.orig, .themed .d-body:last-child { margin:0 16px 14px; padding:8px 14px; }
+
+/* 2026-11-18: beige argyle / pastel blue / lavender, pink ribbon title */
+dialog.themed.lark { --card:#f6eefc; --ink:#4a3352; --muted:#8a7090; --line:#d9bfee; --soft:#f1e3fb; --accent:#e565b5; border-color:#c79be6; box-shadow:0 0 22px rgba(199,120,220,.55); background-color:#e9d9f7; background-size:320px; background-repeat:repeat; }
+.themed.lark .d-bar { background:linear-gradient(#ffc3ea,#f48fd3); border-bottom:3px solid #fff; color:#fff; }
+.themed.lark .d-bar b { text-shadow:0 0 3px #a8308a,0 2px 0 #a8308a; font-size:21px; }
+.themed.lark .btn { background:#fff; color:#a8308a; border-color:#f48fd3; }
+.themed.lark a { color:#a8308a; }
+.themed.lark .grp h3 { background:#fff; border:3px solid #9a7468; border-radius:999px; color:#6d4a40; text-shadow:none; box-shadow:0 3px 8px rgba(90,50,60,.25); }
+.themed.lark .grp + .grp h3 { border-color:#4a93b8; color:#2f6f94; }
+.themed.lark .grp h3::before,.themed.lark .grp h3::after { color:#ffb3e0; text-shadow:0 0 3px #a8308a; }
+.themed.lark .stage.duo { border:3px solid #c9a98c; background-size:cover; box-shadow:0 4px 10px rgba(90,50,60,.2); }
+.themed.lark .grp + .grp .stage.duo { border-color:#7fc4de; }
+.themed.lark .stage.duo img { filter:none; }
+.themed.lark .stage.duo figcaption { color:#6d4a40; background:rgba(255,255,255,.88); border:0; border-radius:999px; text-shadow:none; }
+.themed.lark .cols ul { background:rgba(255,255,255,.93); border-color:#d9bfee; box-shadow:none; }
+.themed.lark .cols li.hd { background:#ecdcfa; color:#6b3f8a; }
+.themed.lark .cols li.rnd { background:#fff6e0; }
+.themed.lark .cols li em { background:#ffe7b8; color:#8a5a10; }
+.themed.lark .cid { background:#fbeaf7; border-color:#e8b5dc; color:#6b2f62; }
+.themed.lark .d-body .note, .themed.lark details.orig, .themed.lark .d-body:last-child { background:rgba(255,255,255,.93); border-color:#d9bfee; }
+
+/* one set: centred instead of half a row */
+.stage.duo > figure:only-child { grid-column:1 / -1; }
+.cols > ul:only-child { grid-column:1 / -1; width:min(100%,460px); justify-self:center; }
+.cols li em.bor { background:rgba(130,130,150,.28); color:inherit; }
+.cols li.lent { opacity:.72; }
+.jump { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:0 0 12px; }
+.jump button { font-size:12px; }
+/* card preview: as many cells as there are sets */
+.pic.sets-pic { position:relative; }
+.pic.sets-pic[data-n="1"] { grid-template-columns:1fr; grid-template-rows:1fr; padding:22px; }
+.pic.sets-pic[data-n="2"] { grid-template-rows:1fr; }
+.pic.sets-pic[data-n="3"] img:nth-child(3) { grid-column:1 / -1; }
+.more { position:absolute; right:6px; bottom:6px; font-size:12px; padding:1px 8px; border-radius:999px; background:rgba(30,20,50,.72); color:#fff; }
+.tag.auto { background:#ffe9b8; color:#8a5a10; }
+.themed em.un, em.un { background:#ffd9d9 !important; color:#a01830 !important; }
+.pic.sets-pic { background:linear-gradient(#cfe8ff,#eef7ff); }
+/* generated themes override the hand-picked colours */
+dialog.themed.auto { background-color:var(--card); background-size:cover; background-repeat:no-repeat; background-attachment:scroll; border-color:var(--accent); box-shadow:0 0 22px var(--line); }
+dialog.themed.auto .d-bar { background:var(--bar); border-color:var(--accent); color:#fff; }
+dialog.themed.auto .d-bar b { text-shadow:0 1px 3px #000; }
+dialog.themed.auto a { color:var(--accent); }
+dialog.themed.auto .btn { background:var(--card); color:var(--ink); border-color:var(--accent); }
+dialog.themed.auto .grp h3, dialog.themed.auto .grp + .grp h3 { background:var(--bar); border-color:var(--accent); color:#fff; text-shadow:0 1px 3px #000; }
+dialog.themed.auto .stage.duo, dialog.themed.auto .grp + .grp .stage.duo { border-color:var(--accent); background:var(--soft); }
+dialog.themed.auto .stage.duo figcaption { color:var(--ink); background:var(--panel); border-radius:999px; text-shadow:none; }
+dialog.themed.auto .cols ul, dialog.themed.auto .d-body .note, dialog.themed.auto details.orig, dialog.themed.auto .d-body:last-child { background:var(--panel); border-color:var(--line); }
+dialog.themed.auto .cols li.hd { background:var(--soft); color:var(--ink); }
+dialog.themed.auto .cid { background:var(--soft); border-color:var(--line); color:var(--ink); }
+</style>
+<!-- 主題套完才第一次畫面，換頁時不會先閃出沒套樣式的版面 -->
+<link rel="expect" href="#themed" blocking="render">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>楓之谷圖鑑</h1>
+    <nav><a href="index.html">椅子</a><a href="titles.html">稱號</a><a href="cash.html">點裝</a><a aria-current="page">歷代套組</a><a href="beauty.html">髮型臉型</a><a href="damage.html">傷害字型</a></nav>
+    <span class="badge">非官方粉絲作品</span>
+  </div>
+  <div class="tools">
+    <label class="search"><input type="search" id="q" placeholder="搜尋套組名稱，例如：兔、貓、聖誕" autocomplete="off" aria-label="搜尋"></label>
+    <button class="btn" id="theme" aria-pressed="false">深色</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <p class="intro">台版商城每兩週推出一檔點裝時尚隨機箱：<b>2014～2025/5 叫「時尚隨機箱」，2025/5/14 起改叫「閃亮彗星」</b>。這一頁整理 2016 年起每一檔的名稱、整套預覽與物品代碼（依官方公告與巴哈玩家整理），點圖片可以看大圖和來源連結。日期是該檔開賣當天（維護後）。</p>
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+</main>
+<footer>
+  <p id="meta"></p>
+  <p>本站為玩家自製的非官方粉絲作品，與 NEXON 及遊戲橘子（Gamania）無任何關聯，亦未獲其授權或背書。</p>
+  <p>MapleStory（楓之谷）及頁面中所有遊戲圖像、名稱等素材之著作權與商標權，均屬 NEXON Korea Corporation 及其授權方所有。本站僅供玩家交流與欣賞，不作任何商業用途。</p>
+  <p>如權利人認為內容有所不妥，請透過 GitHub 儲存庫聯繫，將立即移除。</p>
+</footer>
+<dialog id="dlg"></dialog>
+<script src="cash-periods-data.js"></script>
+<script src="cash-periods-items.js"></script>
+<script src="cash-periods-sets.js"></script>
+<script>
+// 瀏覽器封鎖網站資料時，碰 localStorage 會丟錯，整頁就不出卡片：換成什麼都不存的替身，存檔功能看 NOSTORE 提示
+try { window.localStorage.length; } catch { window.NOSTORE = true; Object.defineProperty(window, 'localStorage', { configurable: true, value: { getItem: () => null, setItem() {}, removeItem() {}, length: 0 } }); }
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const P = window.PERIODS;
+const IT = window.PERIOD_ITEMS || {};
+const SETS = window.PERIOD_SETS || {};
+const state = { q: '', year: '', kind: '' };
+P.forEach((p) => { p.key = p.sn || 'd' + p.date.replaceAll('-', ''); });
+const years = [...new Set(P.map((p) => p.date.slice(0, 4)))].sort().reverse();
+const kinds = ['閃亮彗星', '時尚隨機箱'];
+const names = (p) => p.name.split(/\s*[&＆✖×]\s*/).filter(Boolean);
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  state.q = h.get('q') || ''; state.year = years.includes(h.get('y')) ? h.get('y') : ''; state.kind = kinds.includes(h.get('k')) ? h.get('k') : '';
+}
+function writeHash() {
+  const h = new URLSearchParams();
+  if (state.q) h.set('q', state.q); if (state.year) h.set('y', state.year); if (state.kind) h.set('k', state.kind);
+  const s = h.toString();
+  history.replaceState(null, '', s ? '#' + s : location.pathname + location.search);
+}
+function renderChips() {
+  const cnt = (f) => P.filter(f).length;
+  $('chips').innerHTML =
+    '<button class="chip-btn" data-k="" aria-pressed="' + (!state.year && !state.kind) + '">全部<span class="n">' + P.length + '</span></button><span class="sep"></span>' +
+    years.map((y) => '<button class="chip-btn" data-y="' + y + '" aria-pressed="' + (state.year === y) + '">' + y + '<span class="n">' + cnt((p) => p.date.startsWith(y)) + '</span></button>').join('') +
+    '<span class="sep"></span>' +
+    kinds.map((k) => '<button class="chip-btn" data-k="' + k + '" aria-pressed="' + (state.kind === k) + '">' + k + '<span class="n">' + cnt((p) => p.kind === k) + '</span></button>').join('');
+}
+// every outfit of the period is on the card: more outfits, more columns
+function gridOf(n) {
+  const cols = n === 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4;
+  return 'grid-template-columns:repeat(' + cols + ',minmax(0,1fr));grid-template-rows:repeat(' + Math.ceil(n / cols) + ',minmax(0,1fr))';
+}
+function cardHtml(p, i) {
+  const own = SETS[p.key] ? SETS[p.key].filter((x) => !x.ringOnly).sort((a, b) => lent(a) - lent(b)) : [];
+  const pic = SETS[p.key] ? '<div class="pic sets-pic" data-n="' + own.length + '" style="' + gridOf(own.length) + (own[0].bg ? ';background:url(' + own[0].bg + ') center/cover' : '') + '">' + own.map((x) => '<img src="' + (x.thumb || x.img) + '" alt="' + esc(x.group + x.label) + '" loading="lazy">').join('') + '</div>' : p.img ? '<div class="pic"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"></div>'
+    : '<div class="pic none">' + (p.items && p.items.length ? esc(p.items.join('、')) : '沒有官方宣傳圖') + '</div>';
+  return '<article class="card"><div class="open" role="button" tabindex="0" data-i="' + i + '" aria-label="查看 ' + esc(p.name) + '">' + pic +
+    '<div class="info"><div class="meta"><span>' + p.date + '</span><span class="tag' + (p.kind === '時尚隨機箱' ? ' old' : '') + '">' + p.kind + '</span>' + (p.no ? '<span class="tag old">第 ' + p.no + ' 期</span>' : '') + (SETS[p.key] ? '<span class="tag rc">有整套預覽</span>' + (SETS[p.key][0].auto ? '<span class="tag auto">自動整理</span>' + (SETS[p.key][0].source === 'manual' ? '<span class="tag rc">圖示已逐件比對</span>' : SETS[p.key][0].source === 'byname' ? '<span class="tag auto">依名稱分套</span>' : '') : '<span class="tag rc">已人工確認</span>' + (SETS[p.key].some((x) => x.parts.some((q) => q.ring)) ? '<span class="tag auto">戒指自動整理</span>' : '')) : IT[p.sn] ? '<span class="tag rc">已標 ' + IT[p.sn].length + ' 件</span>' : '') + '</div>' +
+    '<div class="name">' + esc(p.name) + '</div></div></div>' +
+    '<div class="links">' + (p.official ? '<a href="' + p.official + '" target="_blank" rel="noopener">官網公告</a>' : '') + (p.baha ? '<a href="' + p.baha + '" target="_blank" rel="noopener">巴哈討論</a>' : '') + '</div></article>';
+}
+let shown = [];
+function render() {
+  const q = state.q.toLowerCase().replace(/\s+/g, '');
+  shown = P.filter((p) => (!state.year || p.date.startsWith(state.year)) && (!state.kind || p.kind === state.kind) &&
+    (!q || (p.name + (p.items || []).join('') + (SETS[p.key] ? SETS[p.key].flatMap((x) => x.parts) : IT[p.sn] || []).map((x) => x.name + x.id).join('')).toLowerCase().replace(/\s+/g, '').includes(q)));
+  $('count').innerHTML = shown.length ? '共 <b>' + shown.length + '</b> 檔' : '';
+  if (!shown.length) { $('list').innerHTML = '<div class="empty">沒有符合的套組</div>'; renderChips(); writeHash(); return; }
+  let html = '', cur = '';
+  shown.forEach((p, i) => {
+    const y = p.date.slice(0, 4);
+    if (y !== cur) { if (cur) html += '</div>'; cur = y; html += '<h2 class="year">' + y + '<small>' + shown.filter((x) => x.date.startsWith(y)).length + ' 檔</small></h2><div class="grid">'; }
+    html += cardHtml(p, i);
+  });
+  $('list').innerHTML = html + '</div>';
+  renderChips(); writeHash();
+}
+function recogHtml(p) {
+  const a = IT[p.sn]; if (!a || SETS[p.key]) return '';
+  const hi = a.filter((x) => x.c >= 0.7).length;
+  return '<div class="recog"><h3>圖上的物品（電腦自動比對）</h3><p class="note">用官方圖上的小圖示去比對遊戲裡的物品圖示，共 ' + a.length + ' 件，其中 ' + hi + ' 件信心較高。灰色是不太確定的推測，可能認錯；髮型、眼睛（臉型）目前還認不出來。點物品代碼可複製。</p>' +
+    '<label class="tgl"><input type="checkbox" id="mkt" checked>在圖上顯示標號</label><ul class="rl">' +
+    a.map((x) => '<li data-n="' + x.n + '" class="' + (x.c < 0.7 ? 'lo' : '') + '"><span class="no">' + x.n + '</span><span class="nm">' + esc(x.name) +
+      ((x.hair || x.face) ? '<span class="alt">' + (x.hair ? '可能的髮型代碼：' + x.hair.slice(0, 4).join('、') : '') + (x.face ? '可能的臉型代碼：' + x.face.slice(0, 4).join('、') : '') + '</span>' : '') +
+      (x.alts && x.alts.length ? '<span class="alt">也可能是：' + x.alts.map((q) => esc(q[1]) + ' ' + q[0]).join('、') + '</span>' : '') +
+      '</span><span class="cid" data-id="' + x.id + '" title="點一下複製">' + x.id + '</span><span class="cf">' + Math.round(x.c * 100) + '%</span></li>').join('') + '</ul></div>';
+}
+function wireRecog() {
+  $('dlg').querySelectorAll('.cid').forEach((e) => { e.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(e.dataset.id); const t = e.textContent; e.textContent = '已複製'; setTimeout(() => { e.textContent = t; }, 900); }; });
+  const pw = $('pw'), mt = $('mkt'); if (!pw || !mt) return;
+  mt.onchange = () => pw.classList.toggle('hide', !mt.checked);
+  const hl = (n, on) => { document.querySelectorAll('.mk[data-n="' + n + '"],.rl li[data-n="' + n + '"]').forEach((e) => e.classList.toggle('on', on)); };
+  $('dlg').querySelectorAll('.mk,.rl li').forEach((e) => { e.onmouseenter = () => hl(e.dataset.n, true); e.onmouseleave = () => hl(e.dataset.n, false); });
+  $('dlg').querySelectorAll('.mk').forEach((e) => { e.onclick = () => { const li = $('dlg').querySelector('.rl li[data-n="' + e.dataset.n + '"]'); if (li) li.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; });
+}
+// borrowed clothes = the theme has none of its own: such themes go after the full outfits
+const lent = (x) => (x.parts.some((q) => q.borrow) ? 1 : 0);
+// every picture of a group: man and woman side by side, then the next weapon / hat of each
+function figures(g, list) {
+  const rows = Math.max(...list.map((x) => (x.imgs || [x.img]).length)), out = [];
+  for (let i = 0; i < rows; i++) for (const x of list) {
+    const src = (x.imgs || [x.img])[i]; if (!src) continue;
+    const alt = (x.alts || [])[i];
+    out.push('<figure><img src="' + src + '" alt="' + esc(g + x.label + (alt ? ' ' + alt : '')) + '"><figcaption>' + esc(x.label) + '</figcaption>' + (alt ? '<small class="alt">' + esc(alt) + '</small>' : '') + '</figure>');
+  }
+  return out.join('');
+}
+function setsHtml(p) {
+  const groups = [...new Set(SETS[p.key].slice().sort((a, b) => lent(a) - lent(b)).map((x) => x.group))];
+  const jump = groups.length > 2 ? '<div class="jump">' + groups.map((g, i) => '<button class="btn" data-g="' + i + '">' + esc(g) + '</button>').join('') + '</div>' : '';
+  return jump + groups.map((g) => {
+    const list = SETS[p.key].filter((x) => x.group === g);
+    return '<section class="grp"><h3>' + esc(g) + '</h3><div class="stage duo"' + (list[0].stage ? ' style="background-image:url(' + list[0].stage + ')"' : '') + '>' +
+      figures(g, list) +
+      '</div><div class="cols">' + list.map((x) => '<ul>' + '<li class="hd">' + esc(x.label) + '</li>' +
+        x.parts.map((q) => '<li' + (q.random ? ' class="rnd"' : q.borrow ? ' class="lent"' : '') + '><small>' + (SLOT[q.slot] || q.slot) + '</small><span>' + esc(q.name) + (q.random ? '<em>隨機</em>' : '') + (q.ring ? '<em>自動整理</em>' : '') + (q.borrow ? '<em class="bor" title="' + esc(q.borrow === '預設' ? '這個主題沒有衣服，穿上基本服裝示意' : '這個主題沒有衣服，借同檔「' + q.borrow + '」的衣服示意') + '">搭配示意</em>' : '') + (q.unsure ? '<em class="un">待確認</em>' : '') + '</span><span class="cid" data-id="' + q.id + '" title="點一下複製">' + q.id + '</span></li>').join('') + '</ul>').join('') + '</div></section>';
+  }).join('') + '<p class="note">' + (SETS[p.key][0].auto ? (SETS[p.key][0].source === 'byname' ? '找不到這一檔的官方宣傳圖：部件依巴哈玩家整理的內容物名稱，男女款和主題由 Claude 依名稱分套，沒有官方圖可對照；' : SETS[p.key][0].source === 'manual' ? '部件是把宣傳圖上的道具圖示逐一框出、比對遊戲圖示後由 Claude 看圖確認（還沒有經過人工確認）；' : SETS[p.key][0].source === 'chart' ? '部件依巴哈討論串樓層的玩家整理圖（讀出名稱後對代碼）；' : SETS[p.key][0].source === 'name' ? '部件依巴哈玩家整理的內容物名稱對出代碼；' : '部件是從宣傳圖自動辨識，尚未逐件人工確認，可能有漏或認錯；') + (SETS[p.key][0].source === 'manual' ? '分套照宣傳圖上的排列，站姿是自動安排的。' : SETS[p.key][0].source === 'byname' ? '站姿是自動安排的。' : '分套和站姿是自動安排的。') : '') + (SETS[p.key].some(lent) ? '標「搭配示意」的衣服不是該主題的部件：那個主題只有配件或缺下身，借同檔其他套（或基本服裝）穿上。' : '') + '整套預覽用遊戲圖檔實際穿上算出來。髮型、臉型是從 2026 美容大賞特選造型裡依男女隨機抽的示意造型（同一檔主題用同一款），不是官方圖上的那一款；膚色固定。點代碼可複製。</p>';
+}
+const SLOT = { '帽子(配件)': '帽子', '眼飾': '眼飾', Cap: '帽子', Overall: '套服', Shoes: '鞋子', Cape: '披風', Weapon: '武器', Coat: '上衣', Pants: '褲裙', Glove: '手套', Earrings: '耳環', 'Eye Decoration': '眼飾', 'Face Accessory': '臉飾', Hair: '髮型', Face: '臉型' };
+// one zoom for every figure in the dialog, so sizes stay comparable and two always fit side by side
+function fitDuo(d) {
+  const duo = d.querySelector('.duo'), imgs = [...d.querySelectorAll('.duo img')]; if (!imgs.length) return;
+  Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => {
+    if (!duo.isConnected) return;   // 對話框已經換成別檔
+    const half = (duo.clientWidth - 30) / 2;
+    const z = Math.min(2.5, half / Math.max(...imgs.map((i) => i.naturalWidth || 1)));
+    imgs.forEach((i) => { i.style.zoom = z; });
+  });
+}
+function openDlg(p) {
+  const d = $('dlg');
+  d.innerHTML = '<div class="d-bar"><b>' + esc(p.name) + '</b><button class="btn" id="dx">關閉</button></div>' +
+    (SETS[p.key] ? '<div class="d-body">' + setsHtml(p) + '</div><details' + (p.img ? '' : ' hidden') + ' class="orig d-body"><summary>' + (p.imgsrc === 'baha-items' ? '巴哈整理的道具圖示（對照用）' : p.imgsrc === 'baha' ? '巴哈貼文圖片（對照用）' : '官方原圖（對照用）') + '</summary><img src="' + p.img + '" alt="' + esc(p.name) + '"></details>' : p.img ? '<div class="pw" id="pw"><img src="' + p.img + '" alt="' + esc(p.name) + '">' + (IT[p.sn] || []).map((x) => '<span class="mk' + (x.c < 0.7 ? ' lo' : '') + '" data-n="' + x.n + '" style="left:' + x.fx * 100 + '%;top:' + x.fy * 100 + '%">' + x.n + '</span>').join('') + '</div>' : '') +
+    '<div class="d-body"><p>' + p.date + ' · ' + p.kind + (p.no ? ' · 第 ' + p.no + ' 期' : '') + '</p>' +
+    (p.items && p.items.length ? '<p class="items">' + p.items.map((x) => '<span>' + esc(x) + '</span>').join('') + '</p><p>內容物清單取自巴哈玩家整理（<a href="' + p.guide + '" target="_blank" rel="noopener">原文</a>）。</p>' : '') +
+    recogHtml(p) +
+    '<p>' + (p.official ? '<a href="' + p.official + '" target="_blank" rel="noopener">官網公告</a>' + (p.baha ? ' · ' : '') : '') + (p.baha ? '<a href="' + p.baha + '" target="_blank" rel="noopener">巴哈討論</a>' : '') + '</p></div>';
+  const sets = SETS[p.key];
+  d.classList.toggle('themed', !!(sets && sets[0].bg));
+  if (sets && sets[0].bg) d.style.setProperty('--bg', 'url("' + new URL(sets[0].bg, location.href).href + '")');
+  d.classList.toggle('lark', !!(sets && (sets[0].theme === 'lark' || sets[0].theme === 'auto-light')));
+  d.classList.toggle('auto', !!(sets && sets[0].css));
+  ['--card', '--ink', '--muted', '--line', '--soft', '--accent', '--bar', '--panel'].forEach((k) => { if (sets && sets[0].css) d.style.setProperty(k, sets[0].css[k]); else d.style.removeProperty(k); });
+  if (sets && sets[0].theme === 'lark') d.style.setProperty('--bg', 'url("' + new URL('cash-sets/' + p.key + '/page.webp', location.href).href + '")');
+  wireRecog();
+  d.querySelectorAll('.jump button').forEach((b) => { b.onclick = () => d.querySelectorAll('.grp')[+b.dataset.g].scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  d.showModal(); d.scrollTop = 0; fitDuo(d);
+  $('dx').onclick = () => d.close();
+}
+$('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) $('dlg').close(); });
+$('list').addEventListener('click', (e) => { const o = e.target.closest('.open'); if (o) openDlg(shown[+o.dataset.i]); });
+$('list').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('open')) { e.preventDefault(); openDlg(shown[+e.target.dataset.i]); } });
+$('chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip-btn'); if (!b) return;
+  if (b.dataset.y !== undefined) state.year = state.year === b.dataset.y ? '' : b.dataset.y;
+  else if (b.dataset.k) state.kind = state.kind === b.dataset.k ? '' : b.dataset.k;
+  else { state.year = ''; state.kind = ''; }
+  render();
+});
+let t; $('q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); render(); }, 150); });
+const setTheme = (d) => { document.documentElement.classList.toggle('dark', d); $('theme').setAttribute('aria-pressed', String(d)); try { localStorage.setItem('cashDark', d ? '1' : '') } catch { /* 空間滿了：只是不記住 */ }; };
+$('theme').onclick = () => setTheme(!document.documentElement.classList.contains('dark'));
+setTheme(localStorage.getItem('cashDark') === '1');
+readHash(); $('q').value = state.q;
+const openKey = new URLSearchParams(location.hash.slice(1)).get('open');   // 單品頁的套組連結；要在 render() 改寫網址前讀
+$('meta').textContent = '共 ' + P.length + ' 檔（' + P[P.length - 1].date + ' ～ ' + P[0].date + '）· 資料來自巴哈姆特新楓之谷板的官方公告轉載與官網公告；部分期數可能有遺漏。';
+render();
+if (openKey) { const p = P.find((x) => String(x.key) === openKey); if (p) addEventListener('load', () => openDlg(p)); }
+</script>
+<!-- local only (not published): merges this page with the 歷代套組 page -->
+<script src="hub.js"></script>
+<!-- local only until published: Maple-style layouts with a switcher -->
+<script src="theme.js"></script><i id="themed" hidden></i>
+</body>
+</html>

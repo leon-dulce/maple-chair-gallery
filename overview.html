@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楓之谷圖鑑－物品總覽</title>
+<style>
+:root { --bg:#f4f2f8; --card:#fff; --ink:#2b2833; --muted:#7a7486; --line:#e2dcea; --stage:#dcd6e6; --accent:#8a6fd1; }
+:root.dark { --bg:#17151c; --card:#221f29; --ink:#ece8f3; --muted:#9c95a8; --line:#353041; --stage:#2c2836; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); }
+header { position:sticky; top:0; z-index:2; background:color-mix(in srgb,var(--bg) 90%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:12px 24px; }
+.top { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; }
+.meta { color:var(--muted); font-size:13px; }
+.tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+input, select, button { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+input[type=search] { width:200px; }
+button { cursor:pointer; }
+button:hover, select:hover { border-color:var(--accent); }
+button[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.chips button { padding:3px 10px; font-size:13px; border-radius:999px; }
+main { padding:16px 24px 48px; max-width:1600px; margin:0 auto; }
+.count { color:var(--muted); margin:0 0 12px; font-size:13px; }
+/* sprites are only ever drawn at whole-pixel multiples: a big one spans more columns instead of shrinking */
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(var(--col),100%),1fr)); gap:var(--gap); grid-auto-flow:dense; align-items:start; --col:340px; --gap:14px; }
+.grid { align-items:stretch; } .card { display:flex; flex-direction:column; } .card .stage { flex:none; }
+.card { margin:0; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:zoom-in; min-width:0; }
+.stage { background:var(--stage); display:flex; align-items:safe center; justify-content:safe center; overflow:auto; padding:10px; }
+.stage img { image-rendering:pixelated; flex:none; }
+figcaption { padding:9px 12px; }
+figcaption b { display:block; font-weight:600; }
+figcaption span { color:var(--muted); font-size:12px; }
+.tag { display:inline-block; font-size:11px; padding:0 6px; margin:4px 4px 0 0; border-radius:999px; background:color-mix(in srgb,var(--accent) 15%,transparent); color:var(--accent); }
+.fail { color:var(--muted); font-size:13px; text-align:center; padding:12px; }
+.pager { display:flex; gap:6px; justify-content:center; align-items:center; margin:24px 0 0; flex-wrap:wrap; }
+dialog { border:none; border-radius:14px; padding:0; background:var(--stage); max-width:95vw; max-height:95vh; overflow:auto; }
+dialog::backdrop { background:rgba(0,0,0,.6); }
+dialog img { display:block; image-rendering:pixelated; margin:auto; }
+dialog p { margin:0; padding:10px 14px; background:var(--card); color:var(--ink); }
+.badge { font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12px; text-align:center; padding:16px 24px 28px; }
+footer p { margin:4px 0; }
+nav { display:flex; gap:4px; }
+nav a { padding:3px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:14px; }
+nav a[href]:hover { background:color-mix(in srgb,var(--accent) 12%,transparent); }
+nav a[aria-current] { background:var(--accent); color:#fff; }
+
+@media (max-width:760px) {
+  header { position:static; padding:10px 12px; }
+  .top { gap:6px 10px; }
+  h1 { font-size:16px; }
+  nav { order:3; width:100%; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; padding-bottom:2px; }
+  nav::-webkit-scrollbar { display:none; }
+  nav a { flex:none; }
+  .meta { font-size:12px; }
+  .tools { gap:6px; }
+  .tools input[type=search] { flex:1 1 100%; width:auto; min-width:0; }
+  .tools select { flex:1 1 40%; min-width:0; }
+  main { padding:8px 10px 40px; }
+  footer { padding:14px 12px 24px; }
+  .stage img, .version img, .hero .pic img, .piece.chair img { max-width:100%; height:auto !important; }
+  dialog { max-width:100vw; max-height:92vh; }
+  dialog img { max-width:100%; height:auto !important; }
+}
+@media (max-width:420px) {
+  input, select, button { font-size:13px; padding:5px 8px; }
+}
+
+</style>
+<style>
+.ov .pic { display:flex; justify-content:center; align-items:center; height:64px; }
+.ov .pic i { width:48px; height:48px; image-rendering:pixelated; background-repeat:no-repeat; }
+.ov .pic b { opacity:.55; font-size:.85rem; font-weight:400; }
+.ov { padding:8px 6px; text-align:center; overflow-wrap:anywhere; cursor:default !important; }
+#grid.ovgrid { grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); }
+@media (max-width:760px) { #grid.ovgrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+<!-- 主題套完才第一次畫面，換頁時不會先閃出沒套樣式的版面 -->
+<link rel="expect" href="#themed" blocking="render">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>楓之谷圖鑑</h1>
+    <nav><a href="index.html">椅子</a><a href="titles.html">稱號</a><a href="cash.html">點裝</a><a href="beauty.html">髮型臉型</a><a href="damage.html">傷害字型</a><a href="effects.html">特效</a><a href="mounts.html">騎寵</a><a aria-current="page">總覽</a></nav>
+    <span class="badge">非官方粉絲作品</span>
+    <span class="meta" id="meta"></span>
+  </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="搜尋名稱或代碼" aria-label="搜尋名稱或代碼">
+    <select id="sub" aria-label="小分類"><option value="">全部小分類</option></select>
+    <select id="sort" aria-label="排序">
+      <option value="new">代碼由大到小</option>
+      <option value="old">代碼由小到大</option>
+      <option value="name">名稱</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <p class="count" id="count"></p>
+  <div class="grid ovgrid" id="grid"></div>
+  <div class="pager" id="pager"></div>
+</main>
+<footer>
+  <p>本站為玩家自製的非官方粉絲作品，與 NEXON 及遊戲橘子（Gamania）無任何關聯，亦未獲其授權或背書。</p>
+  <p>MapleStory（楓之谷）及頁面中所有遊戲圖像、名稱等素材之著作權與商標權，均屬 NEXON Korea Corporation 及其授權方所有。本站僅供玩家交流與欣賞，不作任何商業用途。</p>
+  <p>如權利人認為內容有所不妥，請透過 GitHub 儲存庫聯繫，將立即移除。</p>
+</footer>
+<script src="overview-data.js"></script>
+<script>
+const PAGE = 120;
+const D = window.OVERVIEW;
+for (const s of D.subs) if (/^\d+$/.test(s[1])) s[1] = '代碼 ' + +s[1] + ' 開頭';      // 遊戲資料的道具分類只有編號
+const entries = D.items.map(([id, name, sub, at]) => ({ id, name: name || '（遊戲裡沒有名稱）', sub, at, group: D.subs[sub][0] }));
+window.GALLERY = { entries };
+const $ = (id) => document.getElementById(id);
+const state = { q: '', sub: '', group: -1, sort: 'new', page: 0 };
+$('meta').textContent = entries.length + ' 件 · 產生於 ' + D.made + ' · 只有圖示、名稱和代碼，沒有角色預覽';
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function subs() {
+  $('sub').length = 1;
+  D.subs.forEach(([g, label], i) => {
+    if (state.group < 0 || g === state.group) $('sub').add(new Option((state.group < 0 ? D.groups[g] + '／' : '') + label + '（' + entries.filter((e) => e.sub === i).length + '）', i));
+  });
+}
+['全部', ...D.groups].forEach((label, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = label + ' ' + (i ? entries.filter((e) => e.group === i - 1).length : entries.length);
+  b.setAttribute('aria-pressed', String(i === 0));
+  b.onclick = () => {
+    state.group = i - 1; state.sub = ''; state.page = 0; subs();
+    $('chips').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  };
+  $('chips').appendChild(b);
+});
+function filtered() {
+  const q = state.q.toLowerCase();
+  const list = entries.filter((e) => (!q || e.name.toLowerCase().includes(q) || String(e.id).includes(q)) && (state.group < 0 || e.group === state.group) && (state.sub === '' || e.sub === +state.sub));
+  return list.sort((a, b) => (state.sort === 'new' ? b.id - a.id : state.sort === 'old' ? a.id - b.id : a.name.localeCompare(b.name, 'zh-Hant')));
+}
+function pic(e) {
+  if (e.at < 0) return '<b>沒有圖示</b>';
+  const p = e.at % D.per;
+  return '<i style="background-image:url(overview/' + Math.floor(e.at / D.per) + '.webp);background-position:' + -(p % D.cols) * D.cell + 'px ' + -Math.floor(p / D.cols) * D.cell + 'px"></i>';
+}
+function render() {
+  const list = filtered(), pages = Math.max(1, Math.ceil(list.length / PAGE));
+  state.page = Math.min(state.page, pages - 1);
+  $('count').textContent = list.length ? '共 ' + list.length + ' 件，第 ' + (state.page + 1) + ' / ' + pages + ' 頁' : '找不到符合的物品，換個關鍵字或分類試試';
+  $('grid').innerHTML = list.slice(state.page * PAGE, (state.page + 1) * PAGE).map((e) =>
+    '<div class="card ov"><div class="pic">' + pic(e) + '</div><div class="name">' + esc(e.name) + '</div><div class="meta">' + e.id + ' · ' + esc(D.subs[e.sub][1]) + '</div></div>').join('');
+  const pager = $('pager');
+  pager.textContent = '';
+  if (pages < 2) return;
+  const add = (label, page, off) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.disabled = off;
+    b.setAttribute('aria-pressed', String(page === state.page && !/頁/.test(label)));
+    b.onclick = () => { state.page = page; render(); $('count').scrollIntoView({ block: 'center' }); };
+    pager.appendChild(b);
+  };
+  add('上一頁', state.page - 1, state.page === 0);
+  for (let i = 0; i < pages; i++) {
+    if (i === 0 || i === pages - 1 || Math.abs(i - state.page) <= 2) add(String(i + 1), i, false);
+    else if (Math.abs(i - state.page) === 3) pager.appendChild(Object.assign(document.createElement('span'), { textContent: '…' }));
+  }
+  add('下一頁', state.page + 1, state.page === pages - 1);
+}
+let timer;
+$('q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim(); state.page = 0; render(); }, 150); });
+for (const key of ['sub', 'sort']) $(key).addEventListener('change', (e) => { state[key] = e.target.value; state.page = 0; render(); });
+subs();
+render();
+</script>
+<script src="theme.js"></script><i id="themed" hidden></i>
+</body>
+</html>

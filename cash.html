@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楓之谷點裝圖鑑</title>
+<style>
+:root { --bg:#f4f2f8; --card:#fff; --ink:#2b2833; --muted:#7a7486; --line:#e2dcea; --stage-a:#ece7f5; --stage-b:#d9d1e8; --floor:#c9bfdc; --accent:#8a6fd1; --soft:#f1edf9; --gold:#e0a325; }
+:root.dark { --bg:#17151c; --card:#221f29; --ink:#ece8f3; --muted:#9c95a8; --line:#353041; --stage-a:#2f2a3a; --stage-b:#231f2c; --floor:#3a3448; --soft:#2a2633; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); }
+button { font:inherit; color:inherit; cursor:pointer; }
+
+/* ---------- header ---------- */
+header { position:sticky; top:0; z-index:5; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:10px 24px; }
+.top { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; }
+nav { display:flex; gap:4px; }
+nav a { padding:3px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:14px; }
+nav a[href]:hover { background:color-mix(in srgb,var(--accent) 12%,transparent); }
+nav a[aria-current] { background:var(--accent); color:#fff; }
+.badge { font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.spacer { flex:1; }
+.tools { display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap; }
+.search { flex:1 1 260px; min-width:0; position:relative; }
+.search input { width:100%; font:inherit; font-size:15px; padding:8px 12px 8px 34px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); }
+.search input:focus { outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent); border-color:var(--accent); }
+.search::before { content:""; position:absolute; left:12px; top:50%; width:11px; height:11px; margin-top:-8px; border:2px solid var(--muted); border-radius:50%; }
+.search::after { content:""; position:absolute; left:23px; top:50%; width:6px; height:2px; margin-top:3px; background:var(--muted); transform:rotate(45deg); }
+select, .btn { font:inherit; font-size:14px; padding:7px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); }
+.btn:hover, select:hover { border-color:var(--accent); }
+.btn[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+.chips { display:flex; gap:6px; margin-top:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+.chips::-webkit-scrollbar { display:none; }
+.chips .sep { flex:none; width:1px; background:var(--line); margin:2px 4px; }
+.chip-btn { flex:none; font-size:13px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); white-space:nowrap; }
+.chip-btn:hover { border-color:var(--accent); }
+.chip-btn[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
+.chip-btn .n { opacity:.65; margin-left:4px; font-size:12px; }
+.chip-btn.clear { color:var(--accent); border-style:dashed; }
+
+/* ---------- grid ---------- */
+main { padding:6px 24px 48px; max-width:1600px; margin:0 auto; }
+.count { color:var(--muted); margin:12px 0; font-size:13px; }
+.count b { color:var(--ink); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform .12s, box-shadow .12s; position:relative; }
+.card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(60,40,110,.13); }
+.card > .open { all:unset; cursor:pointer; display:flex; flex-direction:column; flex:1; }
+.card > .open:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; border-radius:16px; }
+.stage { height:230px; display:flex; align-items:flex-end; justify-content:center; padding:14px 10px 18px; position:relative; overflow:hidden;
+  background:radial-gradient(ellipse 60% 14px at 50% calc(100% - 16px), var(--floor), transparent 70%), linear-gradient(var(--stage-a), var(--stage-b)); }
+.stage img { image-rendering:pixelated; display:block; max-width:100%; max-height:100%; object-fit:contain; }
+.vtabs { display:flex; gap:8px; padding:8px 10px; border-top:1px solid var(--line); background:color-mix(in srgb,var(--card) 92%,#000); cursor:default; }   /* 切換列：獨立一條，列上空白處不會開啟對話框 */
+.vtabs .vtab { flex:1 1 0; min-width:0; min-height:40px; display:flex; align-items:center; justify-content:center; overflow:hidden; text-overflow:ellipsis; }
+.vtabs .vtab[data-step] { flex:0 0 44px; }
+.vtabs { box-sizing:border-box; min-height:58px; }
+.vtabs-empty { pointer-events:none; }   /* 只有一款：留一條同高的空列，讓所有卡片的版面一致 */
+.card > .open.info-open { flex:1; }
+.card > .open:not(.info-open) { flex:none; }
+.vtab { white-space:nowrap; font-size:12px; padding:1px 9px; border-radius:999px; border:1px solid color-mix(in srgb,var(--ink) 15%,transparent); background:color-mix(in srgb,var(--card) 80%,transparent); }
+.vtab[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+.fav { position:absolute; right:8px; top:8px; z-index:1; width:34px; height:34px; border-radius:50%; border:none; background:color-mix(in srgb,var(--card) 75%,transparent); font-size:18px; line-height:34px; color:var(--muted); }
+.fav[aria-pressed=true] { color:var(--gold); }
+.fav:hover { background:var(--card); }
+.info { padding:10px 14px 12px; display:flex; flex-direction:column; gap:6px; }
+.name { font-size:16px; font-weight:700; line-height:1.3; }
+.sub { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--muted); }
+.tag { font-size:11px; padding:0 7px; border-radius:999px; background:color-mix(in srgb,var(--accent) 14%,transparent); color:var(--accent); }
+.tag.new { background:#fde8c4; color:#9a5a00; }
+:root.dark .tag.new { background:#4a3714; color:#f2c46b; }
+.strip { display:flex; gap:4px; align-items:center; overflow:hidden; }
+.strip .ic { width:34px; height:34px; border-radius:8px; background:var(--soft); display:flex; align-items:center; justify-content:center; overflow:hidden; flex:none; }
+.strip .ic img { max-width:30px; max-height:30px; image-rendering:pixelated; }
+.strip .more { font-size:12px; color:var(--muted); margin-left:2px; }
+.empty { text-align:center; color:var(--muted); padding:60px 0; }
+.empty .btn { margin-top:10px; }
+#sentinel { height:1px; }
+.loading-more { text-align:center; color:var(--muted); font-size:13px; padding:20px; }
+
+/* ---------- detail panel ---------- */
+dialog#detail { border:none; padding:0; margin:0 0 0 auto; height:100dvh; max-height:100dvh; width:min(640px,100vw); max-width:100vw; background:var(--card); color:var(--ink); box-shadow:-10px 0 40px rgba(0,0,0,.25); }
+dialog#detail::backdrop { background:rgba(20,15,35,.45); }
+dialog#detail[open] { animation:slide .18s ease-out; }
+@keyframes slide { from { transform:translateX(40px); opacity:0; } }
+.d-head { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); padding:12px 16px; display:flex; gap:10px; align-items:center; }
+.d-head h2 { margin:0; font-size:19px; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.icon-btn { border:1px solid var(--line); background:var(--card); border-radius:10px; padding:5px 10px; font-size:14px; }
+.icon-btn:hover { border-color:var(--accent); }
+.icon-btn[aria-pressed=true] { color:var(--gold); border-color:var(--gold); }
+.d-stage { display:flex; gap:2px; flex-wrap:wrap; background:var(--line); }
+.d-ver { flex:1 1 200px; min-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:16px 8px 10px; overflow:hidden;
+  background:radial-gradient(ellipse 50% 16px at 50% calc(100% - 34px), var(--floor), transparent 70%), linear-gradient(var(--stage-a), var(--stage-b)); }
+.d-ver img { image-rendering:pixelated; display:block; max-width:100%; height:auto; }
+.d-ver span { margin-top:8px; font-size:13px; font-weight:600; }
+.d-body { padding:6px 16px 32px; }
+.d-meta { font-size:12px; color:var(--muted); margin:10px 0 4px; }
+.legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin:6px 0 2px; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+.d-group h3 { font-size:13px; color:var(--muted); margin:18px 0 8px; font-weight:600; }
+.items { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+.item { all:unset; box-sizing:border-box; cursor:pointer; display:flex; gap:10px; align-items:center; padding:6px 8px; border:1px solid var(--line); border-radius:12px; min-width:0; }
+.item:hover, .item[aria-expanded=true] { border-color:var(--accent); background:var(--soft); }
+.item .ic { width:44px; height:44px; flex:none; border-radius:10px; background:var(--soft); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.item .ic img { image-rendering:pixelated; max-width:40px; max-height:40px; }
+.item .t { min-width:0; font-size:13px; line-height:1.3; }
+.item .t b { display:block; font-weight:600; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.item .t small { color:var(--muted); font-size:11px; }
+.vdot { display:inline-block; font-size:10px; padding:0 6px; border-radius:999px; color:#fff; margin-left:4px; vertical-align:1px; }
+.zoom-item { grid-column:1/-1; display:flex; gap:16px; align-items:center; padding:12px; border-radius:12px; background:var(--soft); }
+.zoom-item .big { width:120px; height:120px; flex:none; display:flex; align-items:center; justify-content:center; background:var(--card); border-radius:12px; overflow:hidden; }
+.zoom-item .big img { image-rendering:pixelated; max-width:112px; max-height:112px; }
+.zoom-item p { margin:2px 0; font-size:13px; }
+.zoom-item code { font-family:Consolas,monospace; color:var(--accent); }
+.chair-item { grid-column:1/-1; }
+.chair-item .ic { width:auto; height:auto; max-width:100%; padding:6px; }
+.chair-item .ic img { max-width:100%; max-height:none; }
+.note { font-size:12px; color:var(--muted); margin:14px 0 0; }
+
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12px; text-align:center; padding:16px 24px 28px; }
+footer p { margin:4px 0; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:8px 16px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s; z-index:20; }
+.toast.show { opacity:1; }
+
+@media (max-width:760px) {
+  header { padding:8px 12px; }
+  .top { gap:6px 10px; }
+  h1 { font-size:16px; }
+  nav { order:3; width:100%; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }
+  nav::-webkit-scrollbar { display:none; }
+  nav a { flex:none; }
+  .spacer { display:none; }
+  .tools { gap:6px; }
+  .search { flex:1 1 100%; }
+  .tools select, .tools .btn { flex:1 1 0; min-width:0; padding:6px 8px; }
+  main { padding:4px 10px 40px; }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+  .stage { height:190px; padding:10px 6px 16px; }
+  .info { padding:8px 10px 10px; }
+  .name { font-size:15px; }
+  .strip .ic { width:28px; height:28px; }
+  .strip .ic img { max-width:24px; max-height:24px; }
+  dialog#detail { width:100vw; }
+  .items { grid-template-columns:1fr 1fr; }
+  footer { padding:14px 12px 24px; }
+}
+</style>
+<!-- 主題套完才第一次畫面，換頁時不會先閃出沒套樣式的版面 -->
+<link rel="expect" href="#themed" blocking="render">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>楓之谷圖鑑</h1>
+    <nav><a href="index.html">椅子</a><a href="titles.html">稱號</a><a aria-current="page">點裝</a><a href="beauty.html">髮型臉型</a><a href="damage.html">傷害字型</a><a href="effects.html">特效</a><a href="mounts.html">騎寵</a></nav>
+    <span class="badge">非官方粉絲作品</span>
+  </div>
+  <div class="tools">
+    <label class="search"><input type="search" id="q" placeholder="搜尋套裝或物品名稱，例如：兔、翅膀、劍" autocomplete="off" aria-label="搜尋"></label>
+    <select id="sort" aria-label="排序">
+      <option value="new">最新的在前</option>
+      <option value="old">最舊的在前</option>
+      <option value="many">物品最多</option>
+    </select>
+    <button class="btn" id="favOnly" aria-pressed="false">★ 我的最愛</button>
+    <button class="btn" id="theme" aria-pressed="false">深色</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div id="sentinel"></div>
+</main>
+<footer>
+  <p id="meta"></p>
+  <p>本站為玩家自製的非官方粉絲作品，與 NEXON 及遊戲橘子（Gamania）無任何關聯，亦未獲其授權或背書。</p>
+  <p>MapleStory（楓之谷）及頁面中所有遊戲圖像、名稱等素材之著作權與商標權，均屬 NEXON Korea Corporation 及其授權方所有。本站僅供玩家交流與欣賞，不作任何商業用途。</p>
+  <p>如權利人認為內容有所不妥，請透過 GitHub 儲存庫聯繫，將立即移除。</p>
+</footer>
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+<div class="toast" id="toast"></div>
+<script src="cash-data.js"></script>
+<!-- only the published site has it: which other site serves each image folder's files -->
+<script src="shards.js"></script>
+<script>
+// 瀏覽器封鎖網站資料時，碰 localStorage 會丟錯，整頁就不出卡片：換成什麼都不存的替身，存檔功能看 NOSTORE 提示
+try { window.localStorage.length; } catch { window.NOSTORE = true; Object.defineProperty(window, 'localStorage', { configurable: true, value: { getItem: () => null, setItem() {}, removeItem() {}, length: 0 } }); }
+const BATCH = 36;
+const { meta, entries } = window.GALLERY;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function imageUrl(id, file) {
+  const dir = file.slice(0, file.indexOf('/'));
+  const shard = (window.SHARDS || []).find((s) => s.dir === dir && id <= s.maxId);
+  return shard ? shard.base + file : file;
+}
+const SLOT = { Cap: '帽子', Overall: '套服', Coat: '上衣', Pants: '褲裙', Shoes: '鞋子', Glove: '手套', Cape: '披風', CashWeapon: '武器', Weapon: '武器',
+  Shield: '盾牌', 'Face Accessory': '臉飾', 'Eye Decoration': '眼飾', Earrings: '耳環', Ring: '戒指', Effect: '特效', RingEffect: '特效戒指',
+  NecklaceEffect: '項鍊特效', BeltEffect: '腰帶特效', nameTag: '名牌戒指', chatBalloon: '聊天戒指', pet: '寵物', petEquip: '寵物裝備' };
+const GROUPS = [['clothes', '服裝'], ['effect', '特效・特效戒指'], ['nameTag', '名牌'], ['chatBalloon', '聊天框'], ['chair', '椅子'], ['other', '其他（髮型券、寵物、道具等）']];
+const VCOLORS = ['#8a6fd1', '#e07a5f', '#3d9970', '#d4a017', '#4a90d9', '#c0568f', '#6b8e23', '#7f7f7f'];
+/** filter chips: each tests one item */
+const FILTERS = [
+  ['cap', '帽子', (x) => x.slot === 'Cap'],
+  ['overall', '套服', (x) => ['Overall', 'Coat', 'Pants'].includes(x.slot)],
+  ['shoes', '鞋子', (x) => x.slot === 'Shoes'],
+  ['weapon', '武器', (x) => ['CashWeapon', 'Weapon', 'Shield'].includes(x.slot)],
+  ['cape', '披風', (x) => x.slot === 'Cape'],
+  ['glove', '手套', (x) => x.slot === 'Glove'],
+  ['face', '臉飾・眼飾・耳環', (x) => ['Face Accessory', 'Eye Decoration', 'Earrings'].includes(x.slot)],
+  null,
+  ['effect', '有特效', (x) => x.group === 'effect'],
+  ['chair', '有椅子', (x) => x.group === 'chair'],
+  ['nameTag', '有名牌', (x) => x.group === 'nameTag'],
+  ['chatBalloon', '有聊天框', (x) => x.group === 'chatBalloon'],
+  ['pet', '有寵物', (x) => x.slot === 'pet' || x.slot === 'petEquip' || /寵物/.test(x.name)],
+];
+const FILTER_BY_KEY = Object.fromEntries(FILTERS.filter(Boolean).map((f) => [f[0], f]));
+
+/** one card per set: neighbouring packages of a 期 that share an item or a name are its versions */
+function groupSets(list) {
+  const groups = [];
+  for (const s of [...list].sort((a, b) => b.id - a.id)) {
+    const ids = new Set(s.items.filter((x) => x.group === 'clothes').map((x) => x.id));
+    // 指定了 card 的照指定併卡，其餘照相鄰編號和共同道具推斷
+    const g = groups.find((g) => s.card ? g.versions[0].card === s.card : !g.versions[0].card && g.period === s.period && g.versions.some((v) =>
+      Math.abs(v.id - s.id) <= 2 && (v.items.some((x) => ids.has(x.id)) || v.name.includes(s.name) || s.name.includes(v.name))));
+    if (g) g.versions.push(s);
+    else groups.push({ period: s.period, versions: [s] });
+  }
+  for (const g of groups) {
+    g.versions.sort((a, b) => a.id - b.id);
+    g.id = g.versions[0].id;
+    g.name = g.versions.map((v) => v.name).sort((a, b) => b.length - a.length)[0];
+    g.count = new Map();
+    for (const v of g.versions) for (const x of v.items) g.count.set(x.id, (g.count.get(x.id) || 0) + 1);
+    const seen = new Set();
+    g.items = g.versions.flatMap((v, i) => v.items.map((x) => ({ ...x, v: i }))).filter((x) => !seen.has(x.id) && seen.add(x.id));
+    for (const x of g.items) x.only = g.versions.length > 1 && g.count.get(x.id) < g.versions.length;
+    g.labels = versionLabels(g);
+    g.text = (g.name + ' ' + g.versions.map((v) => v.name + ' ' + v.id).join(' ') + ' ' + g.items.map((x) => x.name + ' ' + x.id + ' ' + (SLOT[x.slot] || '')).join(' ')).toLowerCase();
+  }
+  return groups;
+}
+
+/** name each version after what makes it different: (男)/(女), a colour in brackets, or its own package name */
+function versionLabels(g) {
+  const n = g.versions.length;
+  if (n < 2) return [''];
+  if (g.versions.every((v) => v.tab)) return g.versions.map((v) => v.tab);
+  const tags = g.versions.map((v, i) => {
+    const own = g.items.filter((x) => x.v === i && x.only).map((x) => x.name);
+    const all = v.items.filter((x) => g.count.get(x.id) < n).map((x) => x.name);
+    const names = own.length ? own : all;
+    const text = names.join(' ');
+    if (/[(（]男[)）]|男用|男生/.test(text)) return '男版';
+    if (/[(（]女[)）]|女用|女生/.test(text)) return '女版';
+    const tally = new Map();
+    for (const nm of names) for (const m of nm.matchAll(/[(（]([^()（）]{1,6})[)）]/g)) tally.set(m[1], (tally.get(m[1]) || 0) + 1);
+    const best = [...tally].sort((a, b) => b[1] - a[1])[0];
+    return best ? best[0] : '';
+  });
+  const fine = tags.every(Boolean) && new Set(tags).size === n;
+  if (fine) return tags;
+  const names = g.versions.map((v) => v.name);
+  if (new Set(names).size === n && names.every((s) => s.length <= 8)) return names;
+  // the version's own outfit piece, minus what all of them share in their names (紅日蝕禮服 / 黑日蝕套裝)
+  const firsts = g.versions.map((v, i) => (g.items.find((x) => x.v === i && x.only && x.group === 'clothes') || {}).name || '');
+  if (firsts.every(Boolean)) {
+    let pre = 0, suf = 0;
+    while (firsts.every((f) => f[pre] && f[pre] === firsts[0][pre])) pre++;
+    while (firsts.every((f) => f.length - suf - 1 > pre && f[f.length - suf - 1] === firsts[0][firsts[0].length - suf - 1])) suf++;
+    const cut = firsts.map((f) => f.slice(pre, f.length - suf).replace(/^[\s(（]+|[\s)）]+$/g, ''));
+    if (cut.every((c) => c && c.length <= 6) && new Set(cut).size === n) return cut;
+  }
+  return g.versions.map((_, i) => '款式 ' + (i + 1));
+}
+
+const groups = groupSets(entries);
+const rank = new Map([...groups].sort((a, b) => b.id - a.id).map((g, i) => [g, i]));
+const NEW_COUNT = 12;
+for (const f of FILTERS.filter(Boolean)) f.n = groups.filter((g) => g.items.some(f[2])).length;
+$('meta').textContent = '共 ' + groups.length + ' 套（' + new Set(entries.map((e) => Math.floor(e.id))).size + ' 個商城套組）· 預覽角色：' + meta.outfit + ' · 資料產生於 ' + meta.generated +
+  ' · 新舊順序依商城套組編號推算，套裝名稱由物品名稱推測，可能與遊戲內不同';
+
+/* ---------- state, kept in the URL so a search can be shared ---------- */
+const state = { q: '', sort: 'new', filters: new Set(), fav: false, shown: 0, list: [] };
+const favs = new Set(JSON.parse(localStorage.getItem('cashFavs') || '[]'));
+const saveFavs = () => { try { localStorage.setItem('cashFavs', JSON.stringify([...favs])) } catch { /* 空間滿了：只是不記住 */ } };
+const pick = new Map();
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  state.q = p.get('q') || '';
+  state.sort = ['new', 'old', 'many'].includes(p.get('sort')) ? p.get('sort') : 'new';
+  state.filters = new Set((p.get('f') || '').split(',').filter((k) => FILTER_BY_KEY[k]));
+  state.fav = p.get('fav') === '1';
+  return p.get('set');
+}
+function writeHash(openId) {
+  const p = new URLSearchParams();
+  if (state.q) p.set('q', state.q);
+  if (state.sort !== 'new') p.set('sort', state.sort);
+  if (state.filters.size) p.set('f', [...state.filters].join(','));
+  if (state.fav) p.set('fav', '1');
+  if (openId) p.set('set', openId);
+  const h = p.toString();
+  history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+}
+
+/* ---------- filtering ---------- */
+function matches(g, tokens, loose) {
+  return tokens.every((t) => g.text.includes(t) || (loose && [...t].every((c) => g.text.includes(c))));
+}
+function compute() {
+  const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const base = groups.filter((g) => (!state.fav || favs.has(g.id)) && [...state.filters].every((k) => g.items.some(FILTER_BY_KEY[k][2])));
+  let list = base.filter((g) => matches(g, tokens, false));
+  let loose = false;
+  if (!list.length && tokens.some((t) => t.length > 1)) { list = base.filter((g) => matches(g, tokens, true)); loose = list.length > 0; }
+  const by = { new: (a, b) => b.id - a.id, old: (a, b) => a.id - b.id, many: (a, b) => b.items.length - a.items.length || b.id - a.id };
+  list.sort(by[state.sort]);
+  return { list, loose };
+}
+
+/* ---------- cards ---------- */
+/** largest whole multiple of the game pixel that fits the frame, at most `max`, so pixels stay crisp */
+function fitScale(w, h, roomW, roomH, max) {
+  const dpr = devicePixelRatio || 1;
+  const k = Math.floor(Math.min((roomW / w), (roomH / h), max) * dpr);
+  return k >= dpr ? k / dpr : Math.min(roomW / w, roomH / h);
+}
+function sizePreview(img, max) {
+  const frame = img.parentElement;
+  const cs = getComputedStyle(frame);
+  const roomW = frame.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const roomH = frame.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const w = +img.dataset.w, h = +img.dataset.h;
+  if (!w || !h || roomW <= 0) return;
+  const s = fitScale(w, h, roomW, roomH > 0 ? roomH : 9999, max);
+  img.style.width = w * s + 'px';
+  img.style.height = h * s + 'px';
+}
+function stripHtml(g) {
+  const show = g.items.filter((x) => x.icon && x.group !== 'other').slice(0, 6);
+  const more = g.items.length - show.length;
+  return '<div class="strip">' + show.map((x) => '<span class="ic"><img src="' + x.icon + '" alt="" loading="lazy"></span>').join('') +
+    (more > 0 ? '<span class="more">+' + more + '</span>' : '') + '</div>';
+}
+function tagsHtml(g) {
+  const has = (k) => g.items.some((x) => x.group === k);
+  const t = [];
+  if (rank.get(g) < NEW_COUNT) t.push('<span class="tag new">新</span>');
+  t.push('<span>' + g.items.length + ' 件</span>');
+  if (has('effect')) t.push('<span class="tag">特效</span>');
+  if (has('chair')) t.push('<span class="tag">椅子</span>');
+  if (has('nameTag')) t.push('<span class="tag">名牌</span>');
+  if (has('chatBalloon')) t.push('<span class="tag">聊天框</span>');
+  return '<div class="sub">' + t.join('') + '</div>';
+}
+function cardHtml(g) {
+  const i = pick.get(g.id) || 0;
+  const v = g.versions[i];
+  const n = g.versions.length;
+  const tabs = n < 2 ? '<div class="vtabs vtabs-empty" aria-hidden="true"></div>' : n <= 3 && g.labels.join('').length <= 12
+    ? '<div class="vtabs">' + g.labels.map((l, k) => '<button class="vtab" data-v="' + k + '" aria-pressed="' + (k === i) + '">' + esc(l) + '</button>').join('') + '</div>'
+    : '<div class="vtabs"><button class="vtab" data-step="-1" aria-label="上一款">‹</button><span class="vtab" aria-pressed="true">' + esc(g.labels[i]) + ' · ' + (i + 1) + '/' + n + '</span><button class="vtab" data-step="1" aria-label="下一款">›</button></div>';
+  return '<article class="card" data-id="' + g.id + '">' +
+    '<button class="fav" aria-pressed="' + favs.has(g.id) + '" aria-label="加入我的最愛" title="加入我的最愛">' + (favs.has(g.id) ? '★' : '☆') + '</button>' +
+    '<div class="open" role="button" tabindex="0" aria-label="查看 ' + esc(g.name) + ' 的內容">' +
+    '<div class="stage">' + (v.file ? '<img src="' + v.file + '" data-w="' + v.width + '" data-h="' + v.height + '" alt="' + esc(g.name) + '" loading="lazy">' : '<span class="sub">尚未產生預覽</span>') + '</div></div>' +
+    tabs +
+    '<div class="open info-open"><div class="info"><div class="name">' + esc(g.name) + '</div>' + tagsHtml(g) + stripHtml(g) + '</div></div></article>';
+}
+const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) more(); }, { rootMargin: '800px' });
+function more() {
+  if (state.shown >= state.list.length) return;
+  const grid = $('grid');
+  const next = state.list.slice(state.shown, state.shown + BATCH);
+  grid.insertAdjacentHTML('beforeend', next.map(cardHtml).join(''));
+  state.shown += next.length;
+  grid.querySelectorAll('.stage img:not([data-sized])').forEach((img) => { img.dataset.sized = 1; sizePreview(img, 3); });
+}
+function render() {
+  const { list, loose } = compute();
+  state.list = list;
+  state.shown = 0;
+  const grid = $('grid');
+  grid.innerHTML = '';
+  const filtered = state.q || state.filters.size || state.fav;
+  $('count').innerHTML = list.length
+    ? '找到 <b>' + list.length + '</b> 套' + (filtered ? '（共 ' + groups.length + ' 套）' : '') + (loose ? ' · 沒有完全相符的，改列出含有這些字的套裝' : '')
+    : '';
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' + (state.fav && !favs.size ? '還沒有收藏任何套裝，按卡片右上角的 ☆ 就能加入。' : '沒有符合的套裝') +
+      '<br><button class="btn" id="reset">清除搜尋和篩選</button></div>';
+    $('reset').onclick = resetAll;
+  } else more();
+  renderChips();
+  writeHash();
+}
+function resetAll() {
+  state.q = ''; state.filters.clear(); state.fav = false;
+  $('q').value = ''; $('favOnly').setAttribute('aria-pressed', 'false');
+  render();
+}
+function renderChips() {
+  const html = FILTERS.map((f) => f ? '<button class="chip-btn" data-f="' + f[0] + '" aria-pressed="' + state.filters.has(f[0]) + '">' + f[1] + '<span class="n">' + f.n + '</span></button>' : '<span class="sep"></span>').join('');
+  $('chips').innerHTML = html + (state.filters.size ? '<button class="chip-btn clear" data-f="">清除篩選</button>' : '');
+}
+
+/* ---------- detail panel ---------- */
+let zoomed = null;
+function itemHtml(g, x) {
+  const pic = x.image ? imageUrl(x.id, x.image) : x.icon;
+  const label = SLOT[x.slot] || '';
+  const dot = x.only ? '<span class="vdot" style="background:' + VCOLORS[x.v] + '">' + esc(g.labels[x.v]) + '</span>' : '';
+  return '<button class="item' + (x.group === 'chair' ? ' chair-item' : '') + '" data-item="' + x.id + '" aria-expanded="false">' +
+    '<span class="ic">' + (pic ? '<img src="' + pic + '" alt="" loading="lazy">' : '') + '</span>' +
+    '<span class="t"><b>' + esc(x.name) + '</b><small>' + esc(label) + '</small>' + dot + '</span></button>';
+}
+function openDetail(g) {
+  const d = $('detail');
+  const many = g.versions.length > 1;
+  const vers = g.versions.map((v, i) => '<div class="d-ver">' + (v.file ? '<img src="' + v.file + '" data-w="' + v.width + '" data-h="' + v.height + '" alt="">' : '<span>尚未產生預覽</span>') +
+    (many ? '<span style="color:' + VCOLORS[i] + '">' + esc(g.labels[i]) + '</span>' : '') + '</div>').join('');
+  const sections = GROUPS.map(([key, label]) => {
+    const xs = g.items.filter((x) => x.group === key);
+    return xs.length ? '<div class="d-group"><h3>' + label + '（' + xs.length + '）</h3><div class="items">' + xs.map((x) => itemHtml(g, x)).join('') + '</div></div>' : '';
+  }).join('');
+  const crowded = g.versions.some((v) => {
+    const c = v.items.filter((x) => x.group === 'clothes');
+    return new Set(c.map((x) => x.slot)).size < c.length;
+  });
+  const notes = [];
+  if (crowded) notes.push('這套同一個部位有好幾件，預覽每個部位只能穿一件，其餘請看清單。');
+  if (g.items.some((x) => x.group === 'other')) notes.push('「其他」裡的物品（髮型券、寵物等）不會穿在角色身上，所以預覽中看不到。');
+  d.innerHTML = '<div class="d-head"><h2 id="dTitle">' + esc(g.name) + '</h2>' +
+    '<button class="icon-btn" id="dFav" aria-pressed="' + favs.has(g.id) + '">' + (favs.has(g.id) ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+    '<button class="icon-btn" id="dShare">複製連結</button><button class="icon-btn" id="dClose" aria-label="關閉">✕</button></div>' +
+    '<div class="d-stage">' + vers + '</div><div class="d-body">' +
+    '<p class="d-meta">' + g.items.length + ' 件物品 · 商城套組編號 ' + g.versions.map((v) => v.id).join(' / ') + '</p>' +
+    (many ? '<div class="legend">' + g.labels.map((l, i) => '<span><i style="background:' + VCOLORS[i] + '"></i>只有「' + esc(l) + '」才有</span>').join('') + '<span>沒有標記的是每個款式都有</span></div>' : '') +
+    sections + notes.map((n) => '<p class="note">' + n + '</p>').join('') + '<p class="note">點物品可以看大圖。</p></div>';
+  zoomed = null;
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  requestAnimationFrame(() => d.querySelectorAll('.d-ver img').forEach((img) => sizePreview(img, 4)));
+  $('dClose').onclick = () => d.close();
+  $('dFav').onclick = () => { toggleFav(g.id); openDetail(g); };
+  $('dShare').onclick = () => {
+    const url = location.href.split('#')[0] + '#set=' + g.id;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('已複製連結'), () => prompt('複製這個連結：', url));
+  };
+  d.querySelectorAll('.item').forEach((b) => b.onclick = () => zoomItem(g, b));
+  d.dataset.id = g.id;
+  writeHash(g.id);
+}
+function zoomItem(g, btn) {
+  const d = $('detail');
+  d.querySelector('.zoom-item')?.remove();
+  d.querySelectorAll('.item[aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  const id = +btn.dataset.item;
+  if (zoomed === id) { zoomed = null; return; }
+  zoomed = id;
+  btn.setAttribute('aria-expanded', 'true');
+  const x = g.items.find((i) => i.id === id);
+  if (x.group === 'chair') return;
+  const pic = x.image ? imageUrl(x.id, x.image) : x.icon;
+  const box = document.createElement('div');
+  box.className = 'zoom-item';
+  box.innerHTML = '<div class="big">' + (pic ? '<img src="' + pic + '" alt="">' : '') + '</div><div><p><b>' + esc(x.name) + '</b></p><p>' + esc(SLOT[x.slot] || '其他') +
+    (x.only ? ' · 只有「' + esc(g.labels[x.v]) + '」' : '') + '</p><p>物品編號 <code>' + x.id + '</code></p></div>';
+  // put it on its own row right after the row the item sits in
+  const items = [...btn.parentElement.children].filter((c) => c.classList.contains('item'));
+  const top = btn.offsetTop;
+  const after = items.filter((c) => c.offsetTop === top).pop();
+  after.after(box);
+  const img = box.querySelector('img');
+  if (img) img.onload = () => { const s = Math.max(1, Math.floor(Math.min(112 / img.naturalWidth, 112 / img.naturalHeight, 3))); img.style.width = img.naturalWidth * s + 'px'; };
+}
+$('detail').addEventListener('click', (e) => { if (e.target === $('detail')) $('detail').close(); });
+$('detail').addEventListener('close', () => { writeHash(); });
+
+function toggleFav(id) {
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  saveFavs();
+  const card = document.querySelector('.card[data-id="' + id + '"] .fav');
+  if (card) { card.setAttribute('aria-pressed', String(favs.has(id))); card.textContent = favs.has(id) ? '★' : '☆'; }
+  toast(favs.has(id) ? '已加入我的最愛' : '已從我的最愛移除');
+}
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+/* ---------- events ---------- */
+const byId = new Map(groups.map((g) => [g.id, g]));
+$('grid').addEventListener('click', (e) => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const g = byId.get(+card.dataset.id);
+  if (e.target.closest('.fav')) { toggleFav(g.id); if (state.fav) render(); return; }
+  const tab = e.target.closest('.vtab');
+  if (tab) {
+    if (!tab.dataset.v && !tab.dataset.step) return;
+    const n = g.versions.length;
+    const i = tab.dataset.step ? ((pick.get(g.id) || 0) + +tab.dataset.step + n) % n : +tab.dataset.v;
+    const dir = tab.dataset.step ? +tab.dataset.step : Math.sign(i - (pick.get(g.id) || 0));
+    pick.set(g.id, i);
+    const fresh = document.createElement('div');
+    fresh.innerHTML = cardHtml(g);
+    // 新圖先載好再換掉舊卡片，圖片區才不會空一格；連按時只換最後一次
+    const next = fresh.firstElementChild, img = next.querySelector('.stage img');
+    const swap = () => {
+      const now = document.querySelector('.card[data-id="' + g.id + '"]');
+      if (!now || pick.get(g.id) !== i) return;
+      const held = now.contains(document.activeElement) && document.activeElement.classList.contains('vtab');
+      next.dataset.swap = dir;
+      now.replaceWith(next);
+      if (held) next.querySelector(tab.dataset.step ? '.vtab[data-step="' + tab.dataset.step + '"]' : '.vtab[data-v="' + tab.dataset.v + '"]')?.focus({ preventScroll: true });
+      if (img) { img.dataset.sized = 1; sizePreview(img, 3); }
+      window.motionSwap?.(next, dir);
+    };
+    if (img) { img.loading = 'eager'; img.decode().catch(() => {}).then(swap); } else swap();
+    return;
+  }
+  if (e.target.closest('.open')) openDetail(g);
+});
+$('grid').addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('open')) { e.preventDefault(); openDetail(byId.get(+e.target.closest('.card').dataset.id)); }
+});
+$('chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip-btn');
+  if (!b) return;
+  const k = b.dataset.f;
+  if (!k) state.filters.clear();
+  else state.filters.has(k) ? state.filters.delete(k) : state.filters.add(k);
+  render();
+});
+let qTimer;
+$('q').addEventListener('input', (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim(); render(); }, 180); });
+$('sort').onchange = (e) => { state.sort = e.target.value; render(); };
+$('favOnly').onclick = (e) => { state.fav = !state.fav; e.currentTarget.setAttribute('aria-pressed', String(state.fav)); render(); };
+const setTheme = (dark) => { document.documentElement.classList.toggle('dark', dark); $('theme').setAttribute('aria-pressed', String(dark)); try { localStorage.setItem('cashDark', dark ? '1' : '') } catch { /* 空間滿了：只是不記住 */ }; };
+$('theme').onclick = () => setTheme(!document.documentElement.classList.contains('dark'));
+let resizeTimer;
+addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    document.querySelectorAll('.stage img').forEach((img) => sizePreview(img, 3));
+    document.querySelectorAll('#detail .d-ver img').forEach((img) => sizePreview(img, 4));
+  }, 150);
+});
+
+/* ---------- start ---------- */
+setTheme(localStorage.getItem('cashDark') === '1');
+const openId = readHash();
+$('q').value = state.q;
+$('sort').value = state.sort;
+$('favOnly').setAttribute('aria-pressed', String(state.fav));
+render();
+io.observe($('sentinel'));
+if (openId) {
+  const g = byId.get(+openId) || groups.find((x) => x.versions.some((v) => String(v.id) === openId));
+  if (g) openDetail(g);
+}
+</script>
+<!-- local only (not published): merges this page with the 歷代套組 page -->
+<script src="hub.js"></script>
+<!-- local only until published: Maple-style layouts with a switcher -->
+<script src="theme.js"></script><i id="themed" hidden></i>
+</body>
+</html>

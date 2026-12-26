@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楓之谷髮型臉型圖鑑</title>
+<style>
+:root { --bg:#f4f2f8; --card:#fff; --ink:#2b2833; --muted:#7a7486; --line:#e2dcea; --stage:#dcd6e6; --accent:#8a6fd1; --soft:#f1edf9;
+  --she:#d9558c; --he:#3c7bd6; }
+:root.dark { --bg:#17151c; --card:#221f29; --ink:#ece8f3; --muted:#9c95a8; --line:#353041; --stage:#2c2836; --soft:#2a2633; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); }
+header { position:sticky; top:0; z-index:2; background:color-mix(in srgb,var(--bg) 90%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:12px 24px; }
+.top { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; }
+nav { display:flex; gap:4px; }
+nav a { padding:3px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:14px; }
+nav a[aria-current] { background:var(--accent); color:#fff; }
+.badge { font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.meta { color:var(--muted); font-size:13px; }
+.tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+input, button, select { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+button { cursor:pointer; }
+button[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+.seg { display:inline-flex; }
+.seg button { border-radius:0; margin-left:-1px; }
+.seg button:first-child { border-radius:8px 0 0 8px; margin-left:0; }
+.seg button:last-child { border-radius:0 8px 8px 0; }
+main { padding:8px 24px 48px; max-width:1500px; margin:0 auto; }
+img { image-rendering:pixelated; }
+
+.period { margin-top:26px; }
+.period > h2 { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-size:18px; margin:0 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+.period > h2 small { color:var(--muted); font-size:13px; font-weight:400; }
+
+/* 主打: one card per gender */
+.featured { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr)); gap:14px; }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:grid; grid-template-columns:auto 1fr; }
+.hero .pic { background:var(--stage); display:flex; gap:10px; align-items:center; justify-content:center; padding:16px 18px 12px; min-width:200px; position:relative; }
+.hero .pic .tag { position:absolute; top:10px; left:12px; font-size:12px; font-weight:700; color:#fff; padding:1px 10px; border-radius:999px; }
+.she .tag { background:var(--she); } .he .tag { background:var(--he); }
+.closeup { flex:none; position:relative; }
+.closeup img.eye { position:absolute; left:0; top:0; }
+.zoomable { cursor:zoom-in; display:block; }
+.pill { font-size:11px; font-weight:700; padding:0 8px; border-radius:999px; background:#fde7c4; color:#9a5b00; }
+.pill.main { background:color-mix(in srgb,var(--accent) 15%,transparent); color:var(--accent); }
+.back { font-size:12px; padding:1px 8px; }
+.style.picked h3 { color:var(--accent); }
+.hero { transition:box-shadow .3s; }
+.hero.flash { box-shadow:0 0 0 3px var(--accent); }
+.cell { font:inherit; color:inherit; background:none; border:none; padding:0; cursor:pointer; }
+.cell.on .box { outline:3px solid var(--accent); outline-offset:2px; }
+.zoomable:hover, .cell:hover .box { outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent); outline-offset:2px; border-radius:12px; }
+.closeup img { display:block; }
+.closeup.head { overflow:hidden; }
+.hero .pic { height:290px; align-items:flex-end; overflow:hidden; }
+.zoom .hero .pic { height:420px; }
+.hero .info { padding:14px 16px; display:flex; flex-direction:column; gap:12px; }
+.style h3 { margin:0; font-size:15px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.style h3 .kind { font-size:12px; color:var(--muted); font-weight:600; }
+.ids { font-family:Consolas,monospace; font-size:12px; color:var(--accent); }
+.ids span { color:var(--muted); }
+.swatches { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.sw { width:26px; height:26px; border-radius:50%; border:2px solid var(--card); box-shadow:0 0 0 1px var(--line); padding:0; cursor:pointer; position:relative; }
+.sw[aria-pressed=true] { box-shadow:0 0 0 2px var(--accent); }
+.sw:hover::after { content:attr(data-label); position:absolute; top:30px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:11px; background:var(--ink); color:var(--bg); padding:1px 6px; border-radius:6px; z-index:3; }
+.current { font-size:12px; color:var(--muted); margin-top:4px; }
+
+/* 同期新增 */
+.more { margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:10px 14px 14px; }
+.more h3 { margin:2px 0 10px; font-size:14px; display:flex; gap:8px; align-items:baseline; }
+.more h3 small { font-weight:400; color:var(--muted); font-size:12px; }
+.lane { display:flex; gap:6px; align-items:center; margin:12px 0 6px; font-size:13px; font-weight:700; }
+.lane .dot { width:8px; height:8px; border-radius:50%; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+.zoom .grid { grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); }
+.zoom .cell .box { height:380px; }
+@media (max-width:520px) { .grid, .zoom .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .cell .box, .zoom .cell .box { height:190px; } .hero .pic { min-width:0; height:230px; } }
+.cell { text-align:center; font-size:12px; line-height:1.3; }
+.cell .box { background:var(--stage); border-radius:12px; display:flex; align-items:center; justify-content:center; height:270px; padding:6px 4px; overflow:hidden; margin-bottom:5px; }
+.cell b { font-weight:500; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.grid .cell { display:flex; flex-direction:column; }
+/* 全部: every style, one card each */
+.all { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px 16px; margin-top:18px; }
+.all .cell { background:var(--soft); border-radius:14px; padding:6px 6px 8px; }
+.all .cell .box { background:var(--stage); }
+.ids .sex, .sex { font-size:11px; font-weight:700; color:#fff; padding:0 7px; border-radius:999px; margin-right:4px; }
+.sex.s1 { background:var(--she); } .sex.s0 { background:var(--he); } .sex.s2 { background:var(--accent); }
+.all .cell .box { cursor:zoom-in; }
+.all .swatches { justify-content:center; gap:4px; margin-top:5px; }
+/* 臉型: 3 screen pixels per game pixel by default, so many faces still fit on one screen; 再放大 goes to 4.5 */
+body.faces .grid { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; }
+body.faces .cell .box { height:190px; }
+body.faces.zoom .grid { grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); }
+body.faces.zoom .cell .box { height:280px; }
+.sw.small { width:18px; height:18px; border-width:1px; }
+.sw.small:hover::after { top:22px; }
+.pager { display:flex; gap:4px; flex-wrap:wrap; justify-content:center; margin:18px 0 4px; }
+.pager button { min-width:38px; }
+.pager span { padding:6px 4px; color:var(--muted); }
+
+dialog { border:none; border-radius:14px; padding:0; background:var(--stage); }
+dialog::backdrop { background:rgba(0,0,0,.6); }
+dialog .wrap { display:flex; gap:18px; align-items:flex-end; padding:20px; }
+dialog .wrap.zframe { width:min(92vw,860px); height:min(78vh,860px); align-items:center; justify-content:center; }
+dialog p { margin:0; padding:10px 14px; background:var(--card); color:var(--ink); }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:12px; text-align:center; padding:16px 24px 28px; }
+@media (max-width:640px) { .featured { grid-template-columns:1fr; } .hero { grid-template-columns:1fr; } main { padding:8px 10px 40px; } }
+.missing { color:var(--muted); font-size:12px; }
+nav a[href]:hover { background:color-mix(in srgb,var(--accent) 12%,transparent); }
+footer p { margin:4px 0; }
+
+@media (max-width:760px) {
+  header { position:static; padding:10px 12px; }
+  .top { gap:6px 10px; }
+  h1 { font-size:16px; }
+  nav { order:3; width:100%; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; padding-bottom:2px; }
+  nav::-webkit-scrollbar { display:none; }
+  nav a { flex:none; }
+  .meta { font-size:12px; }
+  .tools { gap:6px; }
+  .tools input[type=search] { flex:1 1 100%; width:auto; min-width:0; }
+  .tools select { flex:1 1 40%; min-width:0; }
+  main { padding:8px 10px 40px; }
+  footer { padding:14px 12px 24px; }
+  .stage img, .version img, .hero .pic img, .piece.chair img { max-width:100%; height:auto !important; }
+  dialog { max-width:100vw; max-height:92vh; }
+  dialog img { max-width:100%; height:auto !important; }
+}
+@media (max-width:420px) {
+  input, select, button { font-size:13px; padding:5px 8px; }
+}
+
+</style>
+<!-- 主題套完才第一次畫面，換頁時不會先閃出沒套樣式的版面 -->
+<link rel="expect" href="#themed" blocking="render">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>楓之谷圖鑑</h1>
+    <nav><a href="index.html">椅子</a><a href="titles.html">稱號</a><a href="cash.html">點裝</a><a aria-current="page">髮型臉型</a><a href="damage.html">傷害字型</a><a href="effects.html">特效</a><a href="mounts.html">騎寵</a></nav>
+    <span class="badge">非官方粉絲作品</span>
+    <span class="meta" id="meta"></span>
+  </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="搜尋髮型名稱或編號">
+    <span class="seg" id="view"><button data-v="all" aria-pressed="true">全部<span id="allCount"></span></button><button data-v="period">依期別（主打）</button></span>
+    <span class="seg" id="gender"><button data-v="1" aria-pressed="true">女</button><button data-v="0">男</button></span>
+    <span class="seg" id="kind"><button data-v="hair" aria-pressed="true">髮型</button><button data-v="face">臉型</button></span>
+    <select id="eyes" aria-label="預覽用的眼睛" hidden></select>
+    <select id="hairs" aria-label="預覽用的髮型" hidden></select>
+    <button id="zoom" aria-pressed="false">再放大</button>
+    <button id="theme" aria-pressed="false">深色背景</button>
+  </div>
+</header>
+<main id="main"></main>
+<footer>
+  <p>本站為玩家自製的非官方粉絲作品，與 NEXON 及遊戲橘子（Gamania）無任何關聯，亦未獲其授權或背書。</p>
+  <p>MapleStory（楓之谷）及頁面中所有遊戲圖像、名稱等素材之著作權與商標權，均屬 NEXON Korea Corporation 及其授權方所有。本站僅供玩家交流與欣賞，不作任何商業用途。</p>
+  <p>如權利人認為內容有所不妥，請透過 GitHub 儲存庫聯繫，將立即移除。</p>
+</footer>
+<dialog id="dlg"><div class="wrap zframe" id="dlgPics"></div><p id="dlgCap"></p></dialog>
+<script src="beauty-data.js?v=my00xsa8"></script>
+<script src="beauty-periods.js?v=my00xsa8"></script>
+<!-- local only until published: contest eyes for the hair list (scripts/beauty-eyes.mjs) -->
+<script src="beauty-eyes.js?v=my00xsa8"></script>
+<script src="beauty-hairs.js?v=my00xsa8"></script>
+<script>
+// 瀏覽器封鎖網站資料時，碰 localStorage 會丟錯，整頁就不出卡片：換成什麼都不存的替身，存檔功能看 NOSTORE 提示
+try { window.localStorage.length; } catch { window.NOSTORE = true; Object.defineProperty(window, 'localStorage', { configurable: true, value: { getItem: () => null, setItem() {}, removeItem() {}, length: 0 } }); }
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const tidy = (s) => s.replace(/[（(][男女][)）]/g, '').replace(/券$/, '').trim();
+/** kind: the page shows hair or faces, never both; a hair is worn with the featured face and a face with the featured hair */
+const state = { q: '', gender: '1', kind: 'hair', zoom: false, view: 'all', page: 0 };
+/** faces are small, so a page holds more of them */
+const perPage = () => (state.kind === 'face' ? 120 : 60);
+const G = { 1: ['女', 'she'], 0: ['男', 'he'] };
+const NOUN = { hair: '髮型', face: '臉型' };
+const D = window.BEAUTY || { periods: [] };
+const CAT = D.catalog || { hair: [], face: [] };
+const FILES = new Map(((window.GALLERY || {}).entries || []).filter((e) => e.file).map((e) => [e.id, e]));
+$('meta').textContent = D.periods.length + ' 期 · 髮型 ' + CAT.hair.length + ' 款 · 臉型 ' + CAT.face.length + ' 款 · ' + (D.periods.length ? FILES.size : 0) + ' 張已產生 · 角色：圖鑑固定膚色、不穿點裝，髮型顯示整個人（看得到髮尾），臉型顯示頭部特寫' +
+  (window.GALLERY ? ' · 產生於 ' + window.GALLERY.meta.generated : '') + ' · 「期」依造型券上架推算，「同期新增」依造型編號推算';
+
+/** what each try-on frame shows, by "period-gender": per kind the style tried on and its colour */
+const looks = new Map();
+for (const p of D.periods) for (const g of p.genders) {
+  looks.set(p.period + '-' + g.gender, {
+    g,
+    hair: g.hair, hairColor: g.hair && g.hair.id,
+    face: g.face, faceColor: g.face && g.face.id,
+  });
+}
+
+/** a render job at zoom z: the whole body, or with head set only the head (cut out of the same picture) */
+function pic(job, z, head, over) {
+  const e = FILES.get(job);
+  if (!e) return '<div class="closeup missing">尚未產生</div>';
+  return '<div class="closeup' + (head && e.head ? ' head' : '') + '" data-z="' + z + '" data-job="' + job + '"><img src="' + e.file + '" alt="" loading="lazy" onload="fit(this)">' +
+    (over ? '<img class="eye" src="' + over + '.png" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>';
+}
+/**
+ * Size a picture to its zoom, shrunk to fit its frame. The scale is counted in screen pixels
+ * (devicePixelRatio), always a whole number of them per game pixel, so the pixel art stays
+ * sharp on 125% / 150% displays too.
+ */
+function fit(img) {
+  const box = img.parentElement;
+  const d = devicePixelRatio || 1;
+  const e = FILES.get(Number(box.dataset.job));
+  const h = box.classList.contains('head') && e.head ? e.head : { width: e.width, height: e.height };
+  let k = Math.max(1, Math.round(Number(box.dataset.z) * (state.zoom ? 1.5 : 1) * d));
+  let z = k / d;
+  const frame = box.closest('.box, .pic, .zframe');
+  if (frame) {
+    const cs = getComputedStyle(frame);
+    const w = frame.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const ht = frame.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (w > 0 && ht > 0) {
+      const room = Math.min(w / h.width, ht / h.height);
+      if (room < z) z = room * d >= 1 ? Math.floor(room * d) / d : room;
+    }
+  }
+  img.style.width = e.width * z + 'px';
+  img.style.height = e.height * z + 'px';
+  const eye = box.querySelector('.eye');
+  if (eye) { eye.style.width = img.style.width; eye.style.height = img.style.height; }
+  if (box.classList.contains('head')) {
+    const h = FILES.get(Number(box.dataset.job)).head;
+    box.style.width = h.width * z + 'px';
+    box.style.height = h.height * z + 'px';
+    img.style.marginLeft = -h.x * z + 'px';
+    img.style.marginTop = -h.y * z + 'px';
+    if (eye) { eye.style.marginLeft = img.style.marginLeft; eye.style.marginTop = img.style.marginTop; }
+  }
+}// 縮放視窗或轉動手機後，圖片大小要重算
+let refitting;
+addEventListener('resize', () => {
+  clearTimeout(refitting);
+  refitting = setTimeout(() => document.querySelectorAll('.closeup img:not(.eye)').forEach((img) => {
+    if (!img.complete || !img.naturalWidth) return;
+    const box = img.parentElement;
+    if (box.classList.contains('head')) box.style.width = box.style.height = '';
+    fit(img);
+  }), 150);
+});
+const colorOf = (s, id) => s.colors.find((c) => c.id === id) || s.colors[0];
+const baseJob = (s) => colorOf(s, s.id).job;
+const partnerName = (g) => {
+  const other = state.kind === 'hair' ? g.face : g.hair;
+  return other ? tidy(other.name) : '預設' + (state.kind === 'hair' ? '臉型' : '髮型');
+};
+
+function heroHtml(p, g) {
+  const key = p.period + '-' + g.gender;
+  const L = looks.get(key);
+  const k = state.kind;
+  const s = L[k];
+  const [label, cls] = G[g.gender];
+  const color = L[k + 'Color'];
+  const job = colorOf(s, color).job;
+  const tried = s !== g[k];
+  return '<article class="hero ' + cls + '" id="hero-' + key + '"><div class="pic"><span class="tag">' + label + '生' + NOUN[k] + '</span>' +
+    '<span class="zoomable" data-job="' + job + '" data-cap="' + esc(label + '生：' + tidy(s.name) + ' ' + color) + '">' + pic(job, 3) + '</span></div>' +
+    '<div class="info"><div class="style' + (tried ? ' picked' : '') + '"><h3><span class="kind">' + NOUN[k] + '</span>' + esc(tidy(s.name)) +
+    (tried ? '<span class="pill">試穿中</span><button class="back" data-key="' + key + '">換回主打</button>' : '<span class="pill main">主打</span>') + '</h3>' +
+    '<div class="ids">造型 ' + color + (s.coupon ? ' <span>·</span> ' + esc(tidy(s.couponName)) + ' ' + s.coupon : '') + '</div>' +
+    '<div class="swatches">' + s.colors.map((o) => '<button class="sw" style="background:' + o.swatch + '" data-label="' + o.label + ' ' + o.id + '" data-key="' + key +
+      '" data-id="' + o.id + '" aria-pressed="' + (o.id === color) + '"></button>').join('') + '</div></div>' +
+    '<div class="current">搭配本期主打' + (k === 'hair' ? '臉型' : '髮型') + '：' + esc(partnerName(g)) + '。點下方的' + NOUN[k] + '換到這裡試穿，色票換' +
+    (k === 'hair' ? '髮色' : '瞳色') + '，點圖片放大。</div></div></article>';
+}
+
+function laneHtml(p, g) {
+  const k = state.kind;
+  const list = k === 'hair' ? g.newHair : g.newFace;
+  const q = state.q.toLowerCase();
+  const shown = list.filter((x) => !q || x.name.toLowerCase().includes(q) || String(x.id).includes(q));
+  if (!shown.length) return '';
+  const key = p.period + '-' + g.gender;
+  const L = looks.get(key);
+  const [label, cls] = G[g.gender];
+  return '<div class="lane"><span class="dot" style="background:var(--' + cls + ')"></span>' + label + '生' + NOUN[k] + '（' + shown.length + '）</div><div class="grid">' +
+    shown.map((x) => '<button class="cell' + (L[k] === x ? ' on' : '') + '" data-key="' + key + '" data-id="' + x.id + '" title="點一下換到上面試穿">' +
+      '<div class="box">' + pic(baseJob(x), 3, k === 'face') + '</div><b>' + esc(tidy(x.name)) + '</b><span class="ids">' + x.id + ' · ' + x.colors.length + ' 色</span></button>').join('') + '</div>';
+}
+
+const SEX = { 0: '男', 1: '女', 2: '共用' };
+const PALETTE = { hair: [["黑","#2b2b2b"],["紅","#c8312f"],["橘","#e58a2a"],["金","#e8c93a"],["綠","#3f9a4a"],["藍","#3b6fd0"],["紫","#8a4fc8"],["褐","#7a4a26"]], face: [["黑","#2b2b2b"],["藍","#3b6fd0"],["紅","#c8312f"],["綠","#3f9a4a"],["褐","#8a5a2a"],["翡翠","#2fa39a"],["紫","#8a4fc8"],["紫水晶","#b07ad8"],["白","#e6e6e6"]] };
+/** colour digit of an item: a hair's last digit, a face's hundreds digit */
+const digit = (k, id) => (k === 'hair' ? id % 10 : Math.floor(id / 100) % 10);
+const swatchOf = (k, id) => PALETTE[k][digit(k, id)] || ['色 ' + digit(k, id), '#9a94a6'];
+const catJob = (k, x, c) => (k === 'hair' ? c * 100000 + x.partner : x.partner * 100000 + c);
+/** the eyes worn on the hair list, per gender: '' is a contest pick of its own for every style (same rule as looks.ts) */
+const scatter = (id, n) => (Math.imul(id, 2654435761) >>> 16) % n;
+const EYES = window.EYES;
+const eyes = { 0: localStorage.getItem('beautyEyes0') || '', 1: localStorage.getItem('beautyEyes1') || '' };
+const eyeFor = (k, x) => (EYES && k === 'hair' ? 'beauty-eyes/' + (eyes[state.gender] || EYES[state.gender][scatter(x.id, EYES[state.gender].length)].id) + '-' + x.id : '');
+/** the hair worn on the face list, chosen the same way; its picture sits in FILES under the negated hair id */
+const HAIRS = window.HAIRS;
+const hairs = { 0: localStorage.getItem('beautyHair0') || '', 1: localStorage.getItem('beautyHair1') || '' };
+if (HAIRS) for (const h of [...HAIRS[0], ...HAIRS[1]]) FILES.set(-h.id, { file: 'beauty-hairs/base-' + h.id + '.png', width: h.width, height: h.height, head: h.head });
+/** what a face card draws: the usual picture, or the chosen hair with the face laid over it */
+function facePic(x, c) {
+  const h = HAIRS && (hairs[state.gender] || HAIRS[state.gender][scatter(x.id, HAIRS[state.gender].length)].id);
+  return h ? { job: -h, over: 'beauty-hairs/' + h + '-' + c } : { job: catJob('face', x, c), over: '' };
+}
+function choose(id, data, chosen, kind, original) {
+  const sel = $(id);
+  sel.hidden = !data || state.kind !== kind || state.view !== 'all';
+  if (sel.hidden) return;
+  const list = data[state.gender];
+  if (chosen[state.gender] !== '' && !list.some((f) => String(f.id) === chosen[state.gender])) chosen[state.gender] = String(list[0].id);
+  sel.innerHTML = '<option value="">' + original + '</option>' + [...new Set(list.map((f) => f.year))].map((y) => '<optgroup label="' + y + ' 美容大賞">' +
+    list.filter((f) => f.year === y).map((f) => '<option value="' + f.id + '">' + esc(f.name) + '（' + f.id + '）</option>').join('') + '</optgroup>').join('');
+  sel.value = chosen[state.gender];
+}
+/** the colour shown on each card of the full list, by style id */
+const catColor = new Map();
+function catCard(k, x) {
+  const c = catColor.get(k + x.id) || x.id;
+  const [label] = swatchOf(k, c);
+  const show = k === 'face' ? facePic(x, c) : { job: catJob(k, x, c), over: eyeFor(k, x) };
+  return '<div class="cell cat" data-id="' + x.id + '"><span class="zoomable" data-job="' + show.job + '" data-over="' + show.over + '" data-cap="' + esc(SEX[x.gender] + '：' + x.name + ' ' + label + ' ' + c) + '">' +
+    '<div class="box">' + pic(show.job, 3, k === 'face', show.over) + '</div></span><b title="' + esc(x.name) + '">' + esc(x.name) + '</b><span class="ids"><span class="sex s' + x.gender + '">' + SEX[x.gender] + '</span>' +
+    c + ' · ' + x.colors.length + ' 色</span>' +
+    (x.colors.length > 1 ? '<div class="swatches">' + x.colors.map((o) => { const [l, sw] = swatchOf(k, o); return '<button class="sw small csw" style="background:' + sw + '" data-label="' + l + ' ' + o + '" data-id="' + x.id + '" data-c="' + o + '" aria-pressed="' + (o === c) + '"></button>'; }).join('') + '</div>' : '') +
+    '</div>';
+}
+function allHtml() {
+  const q = state.q.toLowerCase();
+  const k = state.kind;
+  const list = CAT[k].filter((x) => (x.gender === 2 || String(x.gender) === state.gender) && (!q || x.name.toLowerCase().includes(q) || String(x.id).includes(q)));
+  const pages = Math.max(1, Math.ceil(list.length / perPage()));
+  state.page = Math.min(state.page, pages - 1);
+  const shown = list.slice(state.page * perPage(), (state.page + 1) * perPage());
+  if (!list.length) return '<p class="meta">沒有符合的' + G[state.gender][0] + '生' + NOUN[k] + '</p>';
+  return '<section class="all"><h2 class="lane">全部' + G[state.gender][0] + '生' + NOUN[k] + '（' + list.length + ' 款，新到舊；' + ((k === 'hair' ? EYES && eyes[state.gender] : HAIRS && hairs[state.gender]) ? '換上所選的' + (k === 'hair' ? '眼睛' : '髮型') : '搭配美容大賞的' + (k === 'hair' ? '眼睛' : '髮型') + '，每款隨機') + '，點色票換顏色，點圖看全身大圖）</h2>' +
+    '<div class="grid">' + shown.map((x) => catCard(k, x)).join('') + '</div>' + pagerHtml(pages) + '</section>';
+}
+function pagerHtml(pages) {
+  if (pages < 2) return '';
+  const p = state.page;
+  const nums = [...new Set([0, p - 2, p - 1, p, p + 1, p + 2, pages - 1])].filter((n) => n >= 0 && n < pages).sort((a, b) => a - b);
+  let out = '<button data-page="' + (p - 1) + '"' + (p ? '' : ' disabled') + '>‹</button>';
+  nums.forEach((n, i) => {
+    if (i && n - nums[i - 1] > 1) out += '<span>…</span>';
+    out += '<button data-page="' + n + '" aria-pressed="' + (n === p) + '">' + (n + 1) + '</button>';
+  });
+  return '<nav class="pager">' + out + '<button data-page="' + (p + 1) + '"' + (p < pages - 1 ? '' : ' disabled') + '>›</button></nav>';
+}
+
+function render() {
+  choose('eyes', EYES, eyes, 'hair', '眼睛：大賞隨機搭配');
+  choose('hairs', HAIRS, hairs, 'face', '髮型：大賞隨機搭配');
+  document.body.classList.toggle('zoom', state.zoom);
+  document.body.classList.toggle('faces', state.kind === 'face');
+  const n = CAT[state.kind].filter((x) => x.gender === 2 || String(x.gender) === state.gender);
+  $('allCount').textContent = '（' + n.length + ' 款・' + n.reduce((a, x) => a + x.colors.length, 0) + ' 色）';
+  if (state.view === 'all') { $('main').innerHTML = allHtml(); return; }
+  const q = state.q.toLowerCase();
+  const k = state.kind;
+  $('main').innerHTML = D.periods.map((p) => {
+    const gs = p.genders.filter((g) => g[k] && String(g.gender) === state.gender);
+    const hit = (g) => !q || [g[k], ...(k === 'hair' ? g.newHair : g.newFace)].some((x) => x.name.toLowerCase().includes(q) || String(x.id).includes(q));
+    const visible = gs.filter(hit);
+    if (!visible.length) return '';
+    const names = [...new Set(p.genders.map((g) => g[k]).filter(Boolean).map((s) => tidy(s.name)))];
+    const more = visible.map((g) => laneHtml(p, g)).join('');
+    return '<section class="period"><h2>第 ' + p.period + ' 期' + (p === D.periods[0] ? '（最新）' : '') + '<small>主打' + NOUN[k] + '：' + esc(names.join('、')) +
+      ' · 商城編號 ' + p.sns[0] + (p.sns.length > 1 ? '–' + p.sns[p.sns.length - 1] : '') + '</small></h2>' +
+      '<div class="featured">' + visible.map((g) => heroHtml(p, g)).join('') + '</div>' +
+      (more ? '<div class="more"><h3>同期新增' + NOUN[k] + '<small>依造型編號推算，和主打同一批上架；預覽搭配本期主打' + (k === 'hair' ? '臉型' : '髮型') +
+        '，點一下換到上面的試穿框</small></h3>' + more + '</div>' : '') + '</section>';
+  }).join('') || '<p class="meta">' + (D.periods.length ? '沒有符合的' + G[state.gender][0] + '生' + NOUN[k] : '尚未產生') + '</p>';
+}
+
+/** redraw one frame and the marks on its lane, without moving the page */
+function refresh(key) {
+  const [period, gender] = key.split('-').map(Number);
+  const p = D.periods.find((x) => x.period === period);
+  const g = p.genders.find((x) => x.gender === gender);
+  const old = $('hero-' + key);
+  if (old) old.outerHTML = heroHtml(p, g);
+  const L = looks.get(key);
+  document.querySelectorAll('.cell[data-key="' + key + '"]').forEach((c) => c.classList.toggle('on', L[state.kind].id === Number(c.dataset.id)));
+}
+
+$('main').addEventListener('click', (ev) => {
+  const k = state.kind;
+  const back = ev.target.closest('.back');
+  if (back) {
+    const L = looks.get(back.dataset.key);
+    L[k] = L.g[k];
+    L[k + 'Color'] = L.g[k].id;
+    refresh(back.dataset.key);
+    return;
+  }
+  const sw = ev.target.closest('.sw:not(.csw)');
+  if (sw) {
+    looks.get(sw.dataset.key)[k + 'Color'] = Number(sw.dataset.id);
+    refresh(sw.dataset.key);
+    return;
+  }
+  const csw = ev.target.closest('.csw');
+  if (csw) {
+    const k2 = state.kind;
+    const x = CAT[k2].find((s) => s.id === Number(csw.dataset.id));
+    catColor.set(k2 + x.id, Number(csw.dataset.c));
+    csw.closest('.cat').outerHTML = catCard(k2, x);
+    return;
+  }
+  const pg = ev.target.closest('[data-page]');
+  if (pg) { state.page = Number(pg.dataset.page); render(); scrollTo({ top: 0 }); return; }
+  const cell = ev.target.closest('.cell:not(.cat)');
+  if (cell) {
+    const L = looks.get(cell.dataset.key);
+    const s = (k === 'hair' ? L.g.newHair : L.g.newFace).find((x) => x.id === Number(cell.dataset.id));
+    L[k] = s;
+    L[k + 'Color'] = colorOf(s, s.id).id;
+    refresh(cell.dataset.key);
+    const hero = $('hero-' + cell.dataset.key);
+    const r = hero.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight) hero.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    hero.classList.add('flash');
+    setTimeout(() => hero.classList.remove('flash'), 600);
+    return;
+  }
+  const z = ev.target.closest('.zoomable');
+  if (z) {
+    $('dlgPics').innerHTML = pic(Number(z.dataset.job), state.kind === 'face' ? 8 : 16, false, z.dataset.over);
+    $('dlgCap').textContent = z.dataset.cap;
+    $('dlg').showModal();
+  }
+});
+$('dlg').onclick = () => $('dlg').close();
+for (const id of ['view', 'gender', 'kind']) {
+  $(id).onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state[id] = b.dataset.v;
+    state.page = 0;
+    $(id).querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('q').placeholder = '搜尋' + NOUN[state.kind] + '名稱或編號';
+    render();
+  };
+}
+$('eyes').onchange = (e) => { eyes[state.gender] = e.target.value; try { localStorage.setItem('beautyEyes' + state.gender, e.target.value) } catch { /* 空間滿了：只是不記住 */ }; render(); };
+$('hairs').onchange = (e) => { hairs[state.gender] = e.target.value; try { localStorage.setItem('beautyHair' + state.gender, e.target.value) } catch { /* 空間滿了：只是不記住 */ }; render(); };
+$('q').oninput = (e) => { state.q = e.target.value.trim(); state.page = 0; render(); };
+$('zoom').onclick = (e) => { state.zoom = !state.zoom; e.target.setAttribute('aria-pressed', String(state.zoom)); render(); };
+$('theme').onclick = (e) => e.target.setAttribute('aria-pressed', String(document.documentElement.classList.toggle('dark')));
+render();
+</script>
+<!-- local only until published: Maple-style layouts with a switcher -->
+<script src="theme.js"></script><i id="themed" hidden></i>
+</body>
+</html>
